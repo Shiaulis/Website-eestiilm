@@ -123,7 +123,7 @@ Follow the design book's Website section: `ReleaseRelatedInfo/DesignBook/index.h
 
 ## Git workflow
 
-- `master` is protected: changes land through a PR with one approval, squash merges only.
+- `master` is protected: changes land through a PR with one approval, squash merges only. The CI check `verify` must pass before merging, but the branch need not be up to date, because Crowdin can't rebase its branch.
 - `.github/CODEOWNERS` assigns `*` to `@Shiaulis`, so GitHub automatically requests review on every PR.
 - One branch per Linear ticket, named with the ticket's git branch name.
 - Coding agents commit, push, open PRs and comment as the `telbin-bot` machine account. They never approve or directly merge PRs.
