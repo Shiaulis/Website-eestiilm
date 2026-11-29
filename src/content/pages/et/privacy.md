@@ -51,15 +51,15 @@ Eesti Ilm ei kogu kelleltki isikuandmeid, ka mitte lastelt.
 
 eestiilm.app ei kasuta küpsiseid, analüütikat ega jälgimist. Leht laadib oma fondid ja pildid enda serverist ega tee päringuid kolmandatele osapooltele.
 
-Veebilehte majutab Hostinger. Nagu enamik veebiservereid, salvestavad ka Hostingeri serverid iga päringu kohta tavapärased logiandmed, näiteks IP-aadressi, avatud lehe, brauseri ja kellaaja. Logisid kasutatakse ainult veebisaidi käitamiseks ja turvalisuse tagamiseks.
+Veebilehte majutab Hostinger. Nagu enamik veebiservereid, salvestavad ka Hostingeri serverid iga päringu kohta tavapärased logiandmed, näiteks IP-aadressi, avatud lehe, brauseri ja kellaaja. Logisid kasutatakse ainult veebilehe käitamiseks ja turvalisuse tagamiseks.
 
 ## Sinu õigused
 
 Euroopa Liidu isikuandmete kaitse üldmääruse (GDPR) alusel on sul õigus küsida, milliseid isikuandmeid sinu kohta hoitakse, ning nõuda nende parandamist või kustutamist. Samuti võid esitada vastuväite nende kasutamisele või nõuda nende kasutamise piiramist.
 
-Kuna rakendus isikuandmeid ei kogu, ei ole arendajal sinu kohta tavaliselt ühtegi isikuandmet. Kui kirjutad arendajale, kasutatakse sinu e-posti aadressi ja sõnumit ainult sulle vastamiseks.
+Kuna rakendus isikuandmeid ei kogu, ei ole arendajal sinu kohta tavaliselt isikuandmeid. Kui kirjutad arendajale, kasutatakse sinu e-posti aadressi ja sõnumit ainult sulle vastamiseks.
 
-Oma õiguste kasutamiseks kirjuta aadressile [support@eestiilm.app](mailto:support@eestiilm.app). Samuti võid esitada kaebuse Andmekaitse Inspektsioonile ([aki.ee](https://www.aki.ee/)) või oma riigi andmekaitse järelevalveasutusele.
+Kui sul on küsimusi andmekaitse kohta, siis kirjuta aadressile [support@eestiilm.app](mailto:support@eestiilm.app). Samuti võid esitada kaebuse Andmekaitse Inspektsioonile ([aki.ee](https://www.aki.ee/)) või oma riigi andmekaitse järelevalveasutusele.
 
 ## Muudatused
 
