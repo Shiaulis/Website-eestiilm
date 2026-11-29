@@ -24,7 +24,7 @@
     "description": "Name of the EN / ET language switch in the header, read out by screen readers. Not shown on screen. One word."
   },
   "not_found_title": {
-    "message": "Lehte ei leitud",
+    "message": "Lehekülge ei leitud",
     "description": "Heading and browser tab title of the 404 page, shown when someone opens a link to a page that doesn't exist. Short, like a title."
   },
   "not_found_body": {
@@ -48,7 +48,7 @@
     "description": "Description of the home page in search results and link previews. Keep it under about 150 characters, because search results cut longer text. \"Eesti Ilm\", \"iOS\" and \"ilmateenistus.ee\" stay as they are."
   },
   "home_eyebrow": {
-    "message": "iPhone'i ilmarakendus Eesti jaoks",
+    "message": "iPhone-i ilmarakendus Eesti jaoks",
     "description": "Small uppercase line above the main heading in the hero on the home page. Three to six words."
   },
   "home_title": {
