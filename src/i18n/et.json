@@ -48,7 +48,7 @@
     "description": "Description of the home page in search results and link previews. Keep it under about 150 characters, because search results cut longer text. \"Eesti Ilm\", \"iOS\" and \"ilmateenistus.ee\" stay as they are."
   },
   "home_eyebrow": {
-    "message": "iPhone-i ilmarakendus Eesti jaoks",
+    "message": "iPhone'i ilmarakendus Eesti jaoks",
     "description": "Small uppercase line above the main heading in the hero on the home page. Three to six words."
   },
   "home_title": {
@@ -128,7 +128,7 @@
     "description": "Short line inside the \"Report a problem\" card on the support page. {link} becomes the text of support_issue_link (\"on GitHub\"), linking to GitHub Issues. Keep {link} exactly once and don't translate it; translate support_issue_link so both read smoothly together."
   },
   "support_issue_link": {
-    "message": "GitHubis",
+    "message": "GitHub-is",
     "description": "Link text inserted into {link} in support_issue_body (\"Open an issue {link}.\"), linking to the app's GitHub Issues page. \"GitHub\" is a product name: keep it as it is. Match the grammar of support_issue_body."
   }
 }
