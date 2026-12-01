@@ -1,6 +1,6 @@
 /*
- * Base styles for every page, from the Website section of the design book in Shiaulis/Eesti-Ilm
- * (ReleaseRelatedInfo/DesignBook, "Quiet paper"). Page-specific layouts live with their pages.
+ * Base styles for every page, built on the Loojang foundations in Shiaulis/DesignBook-eestiilm
+ * (index.html: #palette, #type, #primitives — "Quiet paper"). Page-specific layouts live with their pages.
  *
  * Sizes are in rem (1rem = 16px at the default text size), so text follows the reader's
  * browser and system text size. The breakpoint is 40em (640px): narrower is the phone layout.
@@ -25,13 +25,16 @@
 	--color-secondary-text: #625a6e;
 	--color-separator: #ece4dd;
 	--color-accent: #b0452c;
+	--color-accent-hover: #963822;
+	--color-accent-active: #7f2e1c;
 	/* Text on Accent (buttons). Not a palette colour of its own: Card in light, Background in dark. */
 	--color-on-accent: var(--color-card);
 	/* Temperatures below 0° (Cold) and 0° and above (Warm). */
 	--color-cold: #3d5a80;
 	--color-warm: #b0452c;
-	/* The cloud of the app icon, on the 404 page. Non-text, never used for text. */
+	/* Non-text cloud glyph (404 page) and interactive control borders (>= 3:1 contrast). */
 	--color-cloud: #8e8699;
+	--color-control-border: var(--color-cloud);
 
 	/* The dusk gradient: the same in light and dark, used only for the horizon line. */
 	--dusk-start: #3b2c5a;
@@ -53,6 +56,8 @@
 		--color-secondary-text: #aba2b5;
 		--color-separator: #2e2738;
 		--color-accent: #f2936f;
+		--color-accent-hover: #f5a78a;
+		--color-accent-active: #df7f5b;
 		--color-on-accent: var(--color-background);
 		--color-cold: #9db6d8;
 		--color-warm: #f2936f;
@@ -75,6 +80,11 @@
 html {
 	-webkit-text-size-adjust: 100%;
 	text-size-adjust: 100%;
+}
+
+/* Give anchored headings (e.g. privacy policy TOC jumps) breathing room below the viewport top. */
+[id] {
+	scroll-margin-top: 1.5rem;
 }
 
 body {
@@ -129,7 +139,7 @@ h1 {
 	font-size: 3rem; /* 48px */
 	line-height: 1.08;
 	letter-spacing: -0.02em;
-	margin: 0 0 14px;
+	margin: 0 0 16px;
 }
 
 h2 {
@@ -142,7 +152,7 @@ h2 {
 h3 {
 	font-size: 1.3125rem; /* 21px */
 	line-height: 1.25;
-	margin: 32px 0 6px;
+	margin: 32px 0 8px;
 }
 
 @media (max-width: 40em) {
@@ -158,27 +168,36 @@ h3 {
 
 p {
 	margin: 0 0 16px;
+	text-wrap: pretty;
 }
 
 ul,
 ol {
 	margin: 0 0 16px;
-	padding-left: 22px;
+	padding-left: 24px;
 }
 
 li {
-	margin: 0 0 6px;
+	margin: 0 0 8px;
 }
 
-/* Links in text: Accent, 1px underline, 2px on hover. */
+/* Links in text: Accent, 1px underline, tonal shift and 2px underline on hover/active. */
 a {
 	color: var(--color-accent);
 	text-decoration: underline 1px;
 	text-underline-offset: 3px;
+	transition:
+		color 150ms ease-out,
+		text-decoration-thickness 150ms ease-out;
 }
 
 a:hover {
+	color: var(--color-accent-hover);
 	text-decoration-thickness: 2px;
+}
+
+a:active {
+	color: var(--color-accent-active);
 }
 
 /* Keyboard focus: a 2px Accent outline with a 3px offset. */
@@ -203,6 +222,26 @@ a:hover {
 @media (max-width: 40em) {
 	.prose h2 {
 		font-size: 1.375rem; /* 22px */
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+	}
+}
+
+@media (forced-colors: active) {
+	:focus-visible {
+		outline: 2px solid Highlight;
+	}
+
+	.horizon {
+		background: CanvasText;
+		height: 2px;
 	}
 }
 

@@ -1,8 +1,8 @@
 ---
 // The privacy policy, shared by /privacy/ and /et/privacy/. The text is Markdown in
 // src/content/pages/<locale>/privacy.md; the Estonian page shows English until Crowdin delivers
-// the Estonian file. Layout from the design book: a 680px text column with a "Last updated" line
-// and a summary card, and an "On this page" list on the left on wide screens.
+// the Estonian file. Uses a 680px prose column with a "Last updated" line and a summary card,
+// plus an "On this page" list on the left on wide screens.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getLocale, splitAtPlaceholder, useTranslations } from '../i18n';
 import { getPage } from '../i18n/pages';
@@ -69,14 +69,14 @@ const updatedISO = updated?.toISOString().slice(0, 10);
 </BaseLayout>
 
 <style>
-	/* Desktop: the "On this page" list (220px), 72px of space, then the 680px text column. */
+	/* Desktop: the "On this page" list (220px), 64px of space, then the 680px text column. */
 	.legal {
 		display: grid;
 		grid-template-columns: 220px minmax(0, 42.5rem);
-		column-gap: 72px;
+		column-gap: 64px;
 		justify-content: center;
-		/* The footer sits 80px below the text (the footer itself adds 56px). */
-		padding-bottom: 24px;
+		/* The footer sits 80px below the text (the footer itself adds 64px). */
+		padding-bottom: 16px;
 	}
 
 	.toc {
@@ -96,9 +96,9 @@ const updatedISO = updated?.toISOString().slice(0, 10);
 	.toc ol {
 		display: flex;
 		flex-direction: column;
-		gap: 9px;
+		gap: 8px;
 		margin: 0;
-		padding: 0 0 0 14px;
+		padding: 0 0 0 16px;
 		border-left: 1px solid var(--color-separator);
 		list-style: none;
 	}
@@ -108,18 +108,19 @@ const updatedISO = updated?.toISOString().slice(0, 10);
 		line-height: 1.4;
 	}
 
-	/* Navigation links: Secondary text, underlined on hover. */
+	/* Navigation links: Secondary text, darkening and underlining on hover. */
 	.toc a {
 		color: var(--color-secondary-text);
 		text-decoration: none;
 	}
 
 	.toc a:hover {
+		color: var(--color-text);
 		text-decoration: underline 1px;
 	}
 
 	h1 {
-		margin-bottom: 10px;
+		margin-bottom: 8px;
 	}
 
 	.updated {
@@ -131,7 +132,7 @@ const updatedISO = updated?.toISOString().slice(0, 10);
 	/* The summary card: Card colour, hairline border, 20px corners. */
 	.summary {
 		margin: 0 0 8px;
-		padding: 22px 24px;
+		padding: 24px;
 		border: 1px solid var(--color-separator);
 		border-radius: 20px;
 		background: var(--color-card);
@@ -139,7 +140,7 @@ const updatedISO = updated?.toISOString().slice(0, 10);
 
 	/* "In short" is a heading for screen readers, styled as the card's bold first line. */
 	.summary h2 {
-		margin: 0 0 6px;
+		margin: 0 0 8px;
 		font-family: var(--font-body);
 		font-size: 1rem;
 		font-weight: 700;
@@ -166,7 +167,13 @@ const updatedISO = updated?.toISOString().slice(0, 10);
 
 	@media (max-width: 40em) {
 		.legal {
-			padding-bottom: 4px;
+			padding-bottom: 0;
+		}
+	}
+
+	@media (forced-colors: active) {
+		.summary {
+			border-color: CanvasText;
 		}
 	}
 </style>

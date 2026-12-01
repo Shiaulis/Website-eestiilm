@@ -1,8 +1,7 @@
 ---
 // The support page, shared by /support/ and /et/support/. The sections below the contact cards
-// come from Markdown in src/content/pages/<locale>/support.md. Layout from the design book:
-// a 760px column with a lead line, two contact cards ("Email" and "Report a problem"), and the
-// support sections underneath.
+// come from Markdown in src/content/pages/<locale>/support.md: a 760px column with a lead line,
+// two contact cards ("Email" and "Report a problem"), and the support sections underneath.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getLocale, splitAtPlaceholder, useTranslations } from '../i18n';
 import { getPage } from '../i18n/pages';
@@ -103,15 +102,14 @@ const issueParts = splitAtPlaceholder(t('support_issue_body'), 'link');
 </BaseLayout>
 
 <style>
-	/* Design book: 760px centred column; footer sits 64px below on desktop (56px from Footer). */
+	/* 760px centred column; footer adds 64px below on desktop (48px on phone). */
 	.support {
 		max-width: 47.5rem; /* 760px */
 		margin-inline: auto;
-		padding-bottom: 8px;
 	}
 
 	.lead {
-		margin: 0 0 36px;
+		margin: 0 0 32px;
 		color: var(--color-secondary-text);
 		font-size: 1.1875rem; /* 19px */
 	}
@@ -123,7 +121,7 @@ const issueParts = splitAtPlaceholder(t('support_issue_body'), 'link');
 	}
 
 	.card {
-		padding: 22px 24px;
+		padding: 24px;
 		border: 1px solid var(--color-separator);
 		border-radius: 20px;
 		background: var(--color-card);
@@ -133,9 +131,10 @@ const issueParts = splitAtPlaceholder(t('support_issue_body'), 'link');
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 42px;
-		height: 42px;
+		width: 44px;
+		height: 44px;
 		margin-bottom: 12px;
+		border: 1px solid var(--color-separator);
 		border-radius: 12px;
 		background: var(--color-background);
 		color: var(--color-accent);
@@ -154,16 +153,12 @@ const issueParts = splitAtPlaceholder(t('support_issue_body'), 'link');
 		overflow-wrap: break-word;
 	}
 
-	/* First section heading sits 64px below the contact cards on desktop, 44px on phone. */
+	/* First section heading sits 64px below the contact cards on desktop, 48px on phone. */
 	.support-body :global(h2:first-child) {
 		margin-top: 64px;
 	}
 
 	@media (max-width: 40em) {
-		.support {
-			padding-bottom: 0;
-		}
-
 		.lead {
 			font-size: 1.0625rem; /* 17px */
 		}
@@ -174,7 +169,14 @@ const issueParts = splitAtPlaceholder(t('support_issue_body'), 'link');
 		}
 
 		.support-body :global(h2:first-child) {
-			margin-top: 44px;
+			margin-top: 48px;
+		}
+	}
+
+	@media (forced-colors: active) {
+		.card,
+		.icon {
+			border-color: CanvasText;
 		}
 	}
 </style>
