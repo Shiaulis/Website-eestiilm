@@ -35,7 +35,7 @@ The owner is an iOS developer, not primarily a web developer. On every web chang
 
 Planned for the first version:
 
-- Landing page: what the app does, screenshots, App Store link (once the app is back on the App Store).
+- Landing page: what the app does, official App Store badge, TestFlight beta link, and screenshots (planned).
 - Privacy policy: the App Store Connect Privacy Policy URL.
 - Support: contact and FAQ, the App Store Connect Support URL.
 - 404 page, served by Apache for missing URLs: `/404.html` in English, `/et/404/index.html` for misses under `/et/`. It has `noindex` and no canonical or `hreflang` links, because it has no address of its own.
@@ -51,7 +51,7 @@ Do not rename or move these URLs: they are stored in App Store Connect and in th
 
 - Light and dark mode follow the system setting.
 - Every page has a `lang` attribute and `hreflang` links to its English and Estonian versions.
-- Smart App Banner: the `apple-itunes-app` meta tag (app id 1534551991), once the app is live on the App Store again.
+- Smart App Banner: the `apple-itunes-app` meta tag (app id 1534551991).
 - Open Graph and Twitter card tags with a share image.
 - Accessible: real headings, alt text, good contrast, keyboard friendly.
 - No cookies, tracking or third-party requests, so no cookie banner.
@@ -64,7 +64,7 @@ Follow the foundations in [Shiaulis/DesignBook-eestiilm](https://github.com/Shia
 - Headings and the "Eesti Ilm" wordmark use Nunito ExtraBold (800), self-hosted from `public/fonts/` with its OFL licence next to it. It is the only web font; body text uses the system font. Never load fonts or other files from a third party.
 - Surfaces follow "Quiet paper": warm `Background`, flat `Card` containers with a 1 px `Separator` border and no drop shadow, and an 8 px spacing rhythm (with a 4 px micro step). Interactive controls cover default, hover, focus, and active states, with ≥ 44 × 44 px touch targets and support for `prefers-reduced-motion` and `forced-colors`.
 - Shared base styles (headings, text, links, lists, the `.container` width and the `.prose` column for long text) are in `src/styles/global.css`; page-specific layouts live with their pages.
-- Icons and the share image are static files in `public/`, generated once from the design book's icon assets: `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `og-image.png` and the header and hero icons in `public/images/`.
+- Icons, App Store badges and the share image are static files in `public/`, generated or copied from the design book's assets: `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `og-image.png` and the icons and badges in `public/images/`.
 
 ## Localization
 

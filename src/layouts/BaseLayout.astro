@@ -3,7 +3,7 @@ import { getAbsoluteLocaleUrl } from 'astro:i18n';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { defaultLocale, getLocale, locales, pathWithoutLocale, useTranslations } from '../i18n';
-import { SITE_NAME } from '../site';
+import { APP_STORE_ID, SITE_NAME } from '../site';
 import '../styles/global.css';
 
 interface Props {
@@ -72,6 +72,8 @@ const ogLocales: Record<typeof locale, string> = { en: 'en_US', et: 'et_EE' };
 		<link rel="icon" href="/favicon.ico" sizes="32x32" />
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		<!-- Smart App Banner: lets Safari on iOS open or download Eesti Ilm from the App Store. -->
+		<meta name="apple-itunes-app" content={`app-id=${APP_STORE_ID}`} />
 		<!-- Start loading the heading font right away, so headings don't change font after they appear. -->
 		<link rel="preload" href="/fonts/nunito-800.woff2" as="font" type="font/woff2" crossorigin />
 

@@ -59,6 +59,10 @@
     "message": "Eesti Ilm brings you the Estonian weather forecast in a calm, uncluttered app. Easy to read at a glance, in English and Estonian.",
     "description": "Short paragraph in the hero on the home page, directly under home_title. \"Eesti Ilm\" is the app's name: keep it as it is. One or two short sentences."
   },
+  "home_cta_app_store_alt": {
+    "message": "Download on the App Store",
+    "description": "Alt text for Apple's official App Store badge in the hero on the home page, linking to Eesti Ilm on the App Store. Screen readers announce this as the link name; match the visible wording on Apple's localized badge and keep \"App Store\" in English."
+  },
   "home_cta_testflight": {
     "message": "Try the beta on TestFlight",
     "description": "Quiet text link under the hero paragraph on the home page, linking to the public TestFlight beta. Keep wording neutral: do not mention the App Store or why the app is on TestFlight. \"TestFlight\" is Apple's product name: keep it as it is. A few words."

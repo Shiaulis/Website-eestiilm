@@ -1,12 +1,19 @@
 ---
 // The landing page, shared by / and /et/. Built on the Loojang "Quiet paper" foundations: centred
-// hero with the app icon, eyebrow, H1 pitch, paragraph and quiet TestFlight link, followed by a
-// full-bleed dusk horizon line and three hairline-divided feature columns.
+// hero with the app icon, eyebrow, H1 pitch, paragraph, official App Store badge and quiet
+// TestFlight link, followed by a full-bleed dusk horizon line and three hairline-divided feature
+// columns.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getLocale, splitAtPlaceholder, useTranslations } from '../i18n';
-import { DATA_SOURCE_NAME, DATA_SOURCE_URL, TESTFLIGHT_URL } from '../site';
+import { APP_STORE_URL, DATA_SOURCE_NAME, DATA_SOURCE_URL, TESTFLIGHT_URL } from '../site';
 
-const t = useTranslations(getLocale(Astro.currentLocale));
+const locale = getLocale(Astro.currentLocale);
+const t = useTranslations(locale);
+const badgeLight = `/images/app-store-badge-${locale}-black.svg`;
+const badgeDark = `/images/app-store-badge-${locale}-white.svg`;
+// Official Apple SVGs at 44px height (matches intrinsic aspect ratio and prevents layout shift).
+const badgeHeight = 44;
+const badgeWidth = locale === 'et' ? 156 : 132;
 // Keep splitting on {link} until Crowdin updates the old Estonian string in et.json.
 const forecastBody = t('home_feature_forecast_body');
 const forecastParts = splitAtPlaceholder(forecastBody, 'link');
@@ -22,9 +29,15 @@ const forecastParts = splitAtPlaceholder(forecastBody, 'link');
 			<p class="eyebrow">{t('home_eyebrow')}</p>
 			<h1>{t('home_title')}</h1>
 			<p class="pitch">{t('home_pitch')}</p>
-			<p class="cta">
+			<div class="cta">
+				<a class="app-store-badge" href={APP_STORE_URL}>
+					<picture>
+						<source srcset={badgeDark} media="(prefers-color-scheme: dark)" />
+						<img src={badgeLight} alt={t('home_cta_app_store_alt')} width={badgeWidth} height={badgeHeight} />
+					</picture>
+				</a>
 				<a href={TESTFLIGHT_URL}>{t('home_cta_testflight')}</a>
-			</p>
+			</div>
 		</section>
 	</div>
 
@@ -152,11 +165,42 @@ const forecastParts = splitAtPlaceholder(forecastBody, 'link');
 
 	.cta {
 		display: flex;
-		flex-wrap: wrap;
+		flex-direction: column;
 		align-items: center;
-		justify-content: center;
-		gap: 24px;
+		gap: 16px;
 		margin: 0;
+	}
+
+	.app-store-badge {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 44px;
+		border-radius: 7px;
+		text-decoration: none;
+		transition:
+			opacity 150ms ease-out,
+			transform 150ms ease-out;
+	}
+
+	.app-store-badge:hover {
+		opacity: 0.88;
+	}
+
+	.app-store-badge:active {
+		opacity: 0.78;
+		transform: translateY(1px);
+	}
+
+	.app-store-badge img {
+		display: block;
+		height: 44px;
+		width: auto;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.app-store-badge:active {
+			transform: none;
+		}
 	}
 
 	/* Three hairline-divided feature columns; footer adds 64px below on desktop. */
