@@ -7,6 +7,7 @@ import { getLocale, splitAtPlaceholder, useTranslations } from '../i18n';
 import { DATA_SOURCE_NAME, DATA_SOURCE_URL, TESTFLIGHT_URL } from '../site';
 
 const t = useTranslations(getLocale(Astro.currentLocale));
+// Keep splitting on {link} until Crowdin updates the old Estonian string in et.json.
 const forecastBody = t('home_feature_forecast_body');
 const forecastParts = splitAtPlaceholder(forecastBody, 'link');
 ---
@@ -32,9 +33,21 @@ const forecastParts = splitAtPlaceholder(forecastBody, 'link');
 	<div class="container">
 		<section class="features" aria-label={t('home_features_label')}>
 			<div class="feature">
-				<div class="temps" aria-hidden="true">
-					<span class="cold">−3°</span>
-					<span class="warm">4°</span>
+				<div class="icon" aria-hidden="true">
+					<svg
+						width="22"
+						height="22"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						stroke-linecap="round"
+						stroke-linejoin="round"
+						focusable="false"
+					>
+						<path d="M12.93 8.32a4 4 0 1 1 5.28 4.91"></path>
+						<path d="M6.75 18.5a3.5 3.5 0 1 1 .11-7 4.5 4.5 0 0 1 8.89 1.04 3 3 0 1 1 .5 5.96Z"></path>
+					</svg>
 				</div>
 				<h2 class="feature-title">{t('home_feature_forecast_title')}</h2>
 				<p class="feature-body">
@@ -165,25 +178,6 @@ const forecastParts = splitAtPlaceholder(forecastBody, 'link');
 
 	.feature:last-child {
 		padding-right: 0;
-	}
-
-	.temps {
-		display: flex;
-		align-items: baseline;
-		gap: 14px;
-		font-family: var(--font-heading);
-		font-size: 2.75rem; /* 44px */
-		font-weight: 800;
-		font-variant-numeric: tabular-nums;
-		line-height: 1;
-	}
-
-	.cold {
-		color: var(--color-cold);
-	}
-
-	.warm {
-		color: var(--color-warm);
 	}
 
 	.icon {
