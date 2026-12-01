@@ -1,72 +1,33 @@
 ---
 title: Privaatsuspoliitika
 description: Eesti Ilm ei kogu isikuandmeid. Kuidas rakendus ja eestiilm.app andmeid käsitlevad ning kuidas arendajaga ühendust võtta.
-updated: 2026-11-27
+updated: 2026-12-01
 summary:
-  - Eesti Ilm ei kogu isikuandmeid. Puuduvad kontod, kasutajate jälgimine, reklaamid ja kolmandate osapoolte analüütika.
-  - Rakendus saab ilmaprognoosi otse veebilehelt ilmateenistus.ee. Sinu kohta ei saadeta arendajale mingit infot.
+  - The app collects no personal data. No accounts, no tracking, no ads and no third-party analytics.
+  - The forecast comes directly from ilmateenistus.ee.
   - Rakendus ei kasuta sinu asukohta.
 ---
 
 ## Kes vastutab
 
-Rakendust Eesti Ilm arendab ja haldab Andrius Shiaulis, Eestis tegutsev sõltumatu rakenduste arendaja. Arendaja vastutab rakenduse Eesti Ilm, selle vidinate ning selle veebisaidi eestiilm.app eest.
+Eesti Ilm, its widgets and this website are made by Andrius Shiaulis, an independent app developer based in Estonia. Contact: [support@eestiilm.app](mailto:support@eestiilm.app).
 
-Privaatsusega seotud küsimuste korral kirjuta aadressile [support@eestiilm.app](mailto:support@eestiilm.app).
+## The app
 
-## Andmed, mida rakendus kasutab
+The app collects no personal data from anyone, including children. It has no accounts, no location access, no tracking, no ads and no third-party analytics or advertising code. A few app details are kept on your iPhone and are deleted with the app.
 
-Eesti Ilm ei kogu isikuandmeid. Rakenduses ei ole:
+The app has no server of its own. It requests the forecast directly from [ilmateenistus.ee](https://www.ilmateenistus.ee/), the weather service of the Estonian Environment Agency (Keskkonnaagentuur). The request doesn't include your location, your name or a device identifier. Like any website, ilmateenistus.ee sees your IP address and the time of the request, under its own privacy policy. Eesti Ilm is not affiliated with the agency.
 
-- kontosid ega sisselogimist
-- jälgimist teistes rakendustes ega veebilehtedel
-- reklaame
-- kolmandate osapoolte analüütika- ega reklaamikoodi
-
-Et rakendus töötaks ootuspäraselt, hoiab see sinu iPhone'is mõnda üksikasja, näiteks iOSi seadetes näidatavat rakenduse versiooni ja aega, millal rakendus sul viimati palus seda hinnata. Need jäävad sinu iPhone'i ja kustutatakse siis, kui rakenduse kustutad.
-
-## Ilmaprognoosi päringud
-
-Ilmaprognoosi näitamiseks küsivad rakendus ja selle vidinad infot otse veebilehelt [ilmateenistus.ee](https://www.ilmateenistus.ee/), mis on Keskkonnaagentuuri ilmateenistuse veebileht. Päring küsib Eesti ilmaprognoosi inglise või eesti keeles. See ei sisalda sinu asukohta, nime ega sinu seadme tunnust.
-
-Nagu iga veebileht, saab ka ilmateenistus.ee tavapärased päringuandmed, näiteks sinu IP-aadressi ja päringu aja. Agentuur töötleb neid andmeid oma privaatsuspoliitika alusel. Eesti Ilm on sõltumatu rakendus ega ole agentuuriga seotud.
-
-Arendajale ei saadeta midagi: rakendusel ei ole oma serverit.
-
-## Analüütika ja kokkujooksmised
-
-Apple saadab arendajale kokkujooksmiste aruandeid ja kasutusstatistikat, näiteks infot, mitmes seadmes rakendust kasutatakse, ainult siis, kui oled otsustanud oma iPhone'i analüüsiandmeid jagada. Apple muudab need andmed anonüümseks enne, kui arendaja neid näeb, ja arendaja kasutab neid ainult rakenduses vigade leidmiseks ja nende parandamiseks.
-
-Sina otsustad, kas neid jagada. Ava oma iPhone'is Settings › Privacy & Security › Analytics & Improvements. Euroopa Liidus on Apple'iga ja rakenduste arendajatega jagamiseks üks ühine lüliti - Share iPhone Analytics (kui iPhone'iga on seotud Apple Watch, siis Share iPhone & Watch Analytics); mõnes teises piirkonnas on lisaks olemas eraldi lüliti Share With App Developers.
-
-## Asukoht
-
-Rakendus ei kasuta sinu asukohta. See ei küsi kunagi luba sellele juurde pääseda.
-
-## Lapsed
-
-Eesti Ilm ei kogu kelleltki isikuandmeid, ka mitte lastelt.
+If you share iPhone analytics (Settings › Privacy & Security › Analytics & Improvements), Apple sends the developer anonymous crash reports and usage statistics. They are used only to fix problems in the app.
 
 ## See veebileht
 
-eestiilm.app ei kasuta küpsiseid, analüütikat ega jälgimist. Leht laadib oma fondid ja pildid enda serverist ega tee päringuid kolmandatele osapooltele.
-
-Veebilehte majutab Hostinger. Nagu enamik veebiservereid, salvestavad ka Hostingeri serverid iga päringu kohta tavapärased logiandmed, näiteks IP-aadressi, avatud lehe, brauseri ja kellaaja. Logisid kasutatakse ainult veebilehe käitamiseks ja turvalisuse tagamiseks.
+eestiilm.app has no cookies, no analytics and makes no requests to third parties. Its host, Hostinger, keeps standard server logs (IP address, page, browser and time) to run the website and keep it secure.
 
 ## Sinu õigused
 
-Euroopa Liidu isikuandmete kaitse üldmääruse (GDPR) alusel on sul õigus küsida, milliseid isikuandmeid sinu kohta hoitakse, ning nõuda nende parandamist või kustutamist. Samuti võid esitada vastuväite nende kasutamisele või nõuda nende kasutamise piiramist.
-
-Kuna rakendus isikuandmeid ei kogu, ei ole arendajal sinu kohta tavaliselt isikuandmeid. Kui kirjutad arendajale, kasutatakse sinu e-posti aadressi ja sõnumit ainult sulle vastamiseks.
-
-Kui sul on küsimusi andmekaitse kohta, siis kirjuta aadressile [support@eestiilm.app](mailto:support@eestiilm.app). Samuti võid esitada kaebuse Andmekaitse Inspektsioonile ([aki.ee](https://www.aki.ee/)) või oma riigi andmekaitse järelevalveasutusele.
+Under the GDPR, you can ask what personal data is held about you, and have it corrected, restricted or deleted, or object to its use. The developer usually holds none, apart from emails you send, which are used only to answer you. Write to [support@eestiilm.app](mailto:support@eestiilm.app). Samuti võid esitada kaebuse Andmekaitse Inspektsioonile ([aki.ee](https://www.aki.ee/)) või oma riigi andmekaitse järelevalveasutusele.
 
 ## Muudatused
 
-Kui privaatsuspoliitika muutub, avaldatakse uus versioon sellel lehel ja lehe ülaosas olev kuupäev „Viimati uuendatud“ muutub koos sellega.
-
-Privaatsuspoliitika on avaldatud inglise ja eesti keeles. Kui need kaks versiooni erinevad, kehtib ingliskeelne versioon.
-
-## Kontakt
-
-Privaatsusega seotud küsimused: [support@eestiilm.app](mailto:support@eestiilm.app).
+Changes are published on this page with a new "Last updated" date. If the English and Estonian versions differ, the English version applies.
