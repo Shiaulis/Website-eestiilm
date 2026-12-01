@@ -56,7 +56,7 @@
     "description": "Main heading (H1) in the hero on the home page, directly below home_eyebrow. A short, calm pitch in one sentence or phrase."
   },
   "home_pitch": {
-    "message": "Eesti Ilm shows the forecast for places across Estonia in a simple, warm app. Few elements, easy to read, in English and Estonian.",
+    "message": "Eesti Ilm brings you the Estonian weather forecast in a calm, uncluttered app. Easy to read at a glance, in English and Estonian.",
     "description": "Short paragraph in the hero on the home page, directly under home_title. \"Eesti Ilm\" is the app's name: keep it as it is. One or two short sentences."
   },
   "home_cta_testflight": {
@@ -69,11 +69,11 @@
   },
   "home_feature_forecast_title": {
     "message": "Estonian forecasts",
-    "description": "Heading of the first feature column on the home page, above a sample cold/warm temperature display. Two or three words. Do not imply the app is official."
+    "description": "Heading of the first feature column on the home page. Two or three words. Do not imply the app is official."
   },
   "home_feature_forecast_body": {
-    "message": "Forecasts from the Estonian Environment Agency ({link}). Below zero in blue, zero and above in warm red, always with the minus sign.",
-    "description": "Text in the first feature column on the home page, explaining the data source and the cold/warm temperature colours shown above it. {link} becomes a link to the agency's weather site, with the text \"ilmateenistus.ee\". Keep {link} exactly once and don't translate it. Do not imply the app is official or affiliated with the agency."
+    "message": "Day and night forecasts for the coming days, with local temperatures and conditions for places across Estonia.",
+    "description": "Text in the first feature column on the home page, describing the day-and-night multi-day forecast and local temperatures across Estonia. One sentence. Do not imply the app is official."
   },
   "home_feature_widgets_title": {
     "message": "Home Screen widgets",
@@ -88,7 +88,7 @@
     "description": "Heading of the third feature column on the home page. Two or three words."
   },
   "home_feature_privacy_body": {
-    "message": "No account, no ads, and no data collection. Eesti Ilm never tracks you or asks for your location.",
+    "message": "No account, no ads, and no data collection. Eesti Ilm never tracks you.",
     "description": "Text in the third feature column on the home page, matching the privacy policy. \"Eesti Ilm\" is the app's name: keep it as it is. One or two short sentences."
   },
   "page_last_updated": {
