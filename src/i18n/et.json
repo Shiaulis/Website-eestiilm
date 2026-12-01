@@ -55,10 +55,6 @@
     "message": "Eesti ilmaprognoos - rahulik ja selge.",
     "description": "Main heading (H1) in the hero on the home page, directly below home_eyebrow. A short, calm pitch in one sentence or phrase."
   },
-  "home_pitch": {
-    "message": "Eesti Ilm näitab Eesti asukohtade ilmaprognoosi lihtsas ja soojas rakenduses. Vähe elemente, kerge lugeda, nii eesti kui inglise keeles.",
-    "description": "Short paragraph in the hero on the home page, directly under home_title. \"Eesti Ilm\" is the app's name: keep it as it is. One or two short sentences."
-  },
   "home_cta_testflight": {
     "message": "Proovi beetaversiooni TestFlight-is",
     "description": "Quiet text link under the hero paragraph on the home page, linking to the public TestFlight beta. Keep wording neutral: do not mention the App Store or why the app is on TestFlight. \"TestFlight\" is Apple's product name: keep it as it is. A few words."
@@ -69,11 +65,7 @@
   },
   "home_feature_forecast_title": {
     "message": "Eesti ilmaprognoosid",
-    "description": "Heading of the first feature column on the home page, above a sample cold/warm temperature display. Two or three words. Do not imply the app is official."
-  },
-  "home_feature_forecast_body": {
-    "message": "Ilmaprognoosid Keskkonnaagentuurilt ({link}). Alla nulli sinisega, nullist ülespoole sooja punasega, alati koos miinusmärgiga.",
-    "description": "Text in the first feature column on the home page, explaining the data source and the cold/warm temperature colours shown above it. {link} becomes a link to the agency's weather site, with the text \"ilmateenistus.ee\". Keep {link} exactly once and don't translate it. Do not imply the app is official or affiliated with the agency."
+    "description": "Heading of the first feature column on the home page. Two or three words. Do not imply the app is official."
   },
   "home_feature_widgets_title": {
     "message": "Avakuva vidinad",
@@ -86,10 +78,6 @@
   "home_feature_privacy_title": {
     "message": "Loodud privaatsust silmas pidades",
     "description": "Heading of the third feature column on the home page. Two or three words."
-  },
-  "home_feature_privacy_body": {
-    "message": "Ei vaja registreerumist, pole reklaame ega andmete kogumist. Eesti Ilm ei jälgi sind iial ega küsi sinu asukohta.",
-    "description": "Text in the third feature column on the home page, matching the privacy policy. \"Eesti Ilm\" is the app's name: keep it as it is. One or two short sentences."
   },
   "page_last_updated": {
     "message": "Viimati uuendatud: {date}",
