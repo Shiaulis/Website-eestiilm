@@ -1,6 +1,6 @@
 /*
- * Base styles for every page, from the Website section of the design book in Shiaulis/Eesti-Ilm
- * (ReleaseRelatedInfo/DesignBook, "Quiet paper"). Page-specific layouts live with their pages.
+ * Base styles for every page, from the Website section of the design book in Shiaulis/DesignBook-eestiilm
+ * (index.html#website, "Quiet paper"). Page-specific layouts live with their pages.
  *
  * Sizes are in rem (1rem = 16px at the default text size), so text follows the reader's
  * browser and system text size. The breakpoint is 40em (640px): narrower is the phone layout.

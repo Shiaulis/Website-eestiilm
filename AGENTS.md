@@ -58,7 +58,7 @@ Do not rename or move these URLs: they are stored in App Store Connect and in th
 
 ## Design
 
-Follow the design book's Website section: `ReleaseRelatedInfo/DesignBook/index.html#website` in Shiaulis/Eesti-Ilm, on `master`. It is the source of truth for the look; don't invent colours, fonts, icons or components it doesn't define.
+Follow the design book's Website section: `index.html#website` in [Shiaulis/DesignBook-eestiilm](https://github.com/Shiaulis/DesignBook-eestiilm), on `master`. It is the source of truth for the look; don't invent colours, fonts, icons or components it doesn't define.
 
 - Colours are the Loojang palette, as CSS variables in `src/styles/global.css`, with light and dark values that follow the system setting. Text pairs must pass WCAG AA (4.5 : 1) in both modes.
 - Headings and the "Eesti Ilm" wordmark use Nunito ExtraBold (800), self-hosted from `public/fonts/` with its OFL licence next to it. It is the only web font; body text uses the system font. Never load fonts or other files from a third party.
