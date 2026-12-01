@@ -58,10 +58,11 @@ Do not rename or move these URLs: they are stored in App Store Connect and in th
 
 ## Design
 
-Follow the design book's Website section: `index.html#website` in [Shiaulis/DesignBook-eestiilm](https://github.com/Shiaulis/DesignBook-eestiilm), on `master`. It is the source of truth for the look; don't invent colours, fonts, icons or components it doesn't define.
+Follow the foundations in [Shiaulis/DesignBook-eestiilm](https://github.com/Shiaulis/DesignBook-eestiilm) (`index.html`, on `master`: `#palette`, `#type`, `#icon`, `#primitives`). It is the source of truth for brand colours, typography, icon/marks, spacing, and UI primitives; page layouts and copy live in this repo and compose freely using those foundations.
 
-- Colours are the Loojang palette, as CSS variables in `src/styles/global.css`, with light and dark values that follow the system setting. Text pairs must pass WCAG AA (4.5 : 1) in both modes.
+- Colours are the Loojang palette, as CSS variables in `src/styles/global.css`, with light and dark values that follow the system setting. Text pairs must pass WCAG AA (4.5 : 1) and interactive control borders/icons must pass 3 : 1 in both modes.
 - Headings and the "Eesti Ilm" wordmark use Nunito ExtraBold (800), self-hosted from `public/fonts/` with its OFL licence next to it. It is the only web font; body text uses the system font. Never load fonts or other files from a third party.
+- Surfaces follow "Quiet paper": warm `Background`, flat `Card` containers with a 1 px `Separator` border and no drop shadow, and an 8 px spacing rhythm (with a 4 px micro step). Interactive controls cover default, hover, focus, and active states, with ≥ 44 × 44 px touch targets and support for `prefers-reduced-motion` and `forced-colors`.
 - Shared base styles (headings, text, links, lists, the `.container` width and the `.prose` column for long text) are in `src/styles/global.css`; page-specific layouts live with their pages.
 - Icons and the share image are static files in `public/`, generated once from the design book's icon assets: `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `og-image.png` and the header and hero icons in `public/images/`.
 

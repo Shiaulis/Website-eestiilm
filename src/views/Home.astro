@@ -1,7 +1,7 @@
 ---
-// The landing page, shared by / and /et/. Layout from the design book's Home mockup ("Quiet
-// paper"): centred hero with the app icon, eyebrow, H1 pitch, paragraph and quiet TestFlight link,
-// followed by a full-bleed dusk horizon line and three hairline-divided feature columns.
+// The landing page, shared by / and /et/. Built on the Loojang "Quiet paper" foundations: centred
+// hero with the app icon, eyebrow, H1 pitch, paragraph and quiet TestFlight link, followed by a
+// full-bleed dusk horizon line and three hairline-divided feature columns.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getLocale, splitAtPlaceholder, useTranslations } from '../i18n';
 import { DATA_SOURCE_NAME, DATA_SOURCE_URL, TESTFLIGHT_URL } from '../site';
@@ -111,7 +111,7 @@ const forecastParts = splitAtPlaceholder(forecastBody, 'link');
 </BaseLayout>
 
 <style>
-	/* Design book: 88px above the icon (<main> already adds 72px on desktop) and 80px below the CTA. */
+	/* 88px above the icon (<main> already adds 72px on desktop) and 80px below the CTA. */
 	.hero {
 		display: flex;
 		flex-direction: column;
@@ -127,7 +127,7 @@ const forecastParts = splitAtPlaceholder(forecastBody, 'link');
 	}
 
 	.eyebrow {
-		margin: 28px 0 0;
+		margin: 24px 0 0;
 		color: var(--color-secondary-text);
 		font-size: 0.8125rem; /* 13px */
 		font-weight: 600;
@@ -137,14 +137,14 @@ const forecastParts = splitAtPlaceholder(forecastBody, 'link');
 
 	.hero h1 {
 		max-width: 51.25rem; /* 820px */
-		margin: 12px 0 20px;
+		margin: 12px 0 24px;
 		font-size: 4rem; /* 64px */
-		line-height: 1.03;
+		line-height: 1.05;
 	}
 
 	.pitch {
 		max-width: 37.5rem; /* 600px */
-		margin: 0 0 34px;
+		margin: 0 0 32px;
 		color: var(--color-secondary-text);
 		font-size: 1.1875rem; /* 19px */
 		line-height: 1.55;
@@ -155,19 +155,19 @@ const forecastParts = splitAtPlaceholder(forecastBody, 'link');
 		flex-wrap: wrap;
 		align-items: center;
 		justify-content: center;
-		gap: 22px;
+		gap: 24px;
 		margin: 0;
 	}
 
-	/* Three hairline-divided feature columns; footer adds 56px below (72px total on desktop). */
+	/* Three hairline-divided feature columns; footer adds 64px below on desktop. */
 	.features {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
-		padding: 72px 0 16px;
+		padding: 64px 0 0;
 	}
 
 	.feature {
-		padding: 0 36px;
+		padding: 0 32px;
 		border-left: 1px solid var(--color-separator);
 	}
 
@@ -184,16 +184,17 @@ const forecastParts = splitAtPlaceholder(forecastBody, 'link');
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		width: 46px;
-		height: 46px;
-		border-radius: 14px;
+		width: 44px;
+		height: 44px;
+		border: 1px solid var(--color-separator);
+		border-radius: 12px;
 		background: var(--color-card);
 		color: var(--color-accent);
 	}
 
-	/* Real <h2> headings for a clean outline, sized to the design book's 21px feature titles. */
+	/* Real <h2> headings for a clean outline, sized for feature titles. */
 	.feature-title {
-		margin: 18px 0 6px;
+		margin: 16px 0 8px;
 		font-size: 1.3125rem; /* 21px */
 		line-height: 1.25;
 		letter-spacing: 0;
@@ -204,12 +205,20 @@ const forecastParts = splitAtPlaceholder(forecastBody, 'link');
 		color: var(--color-secondary-text);
 	}
 
+	@media (pointer: coarse) {
+		.cta a {
+			display: inline-flex;
+			align-items: center;
+			min-block-size: 44px;
+		}
+	}
+
 	/* Stack feature columns below 64em (1024px) so columns never squeeze on tablets. */
 	@media (max-width: 64em) {
 		.features {
 			grid-template-columns: minmax(0, 1fr);
-			row-gap: 34px;
-			padding: 56px 0 16px;
+			row-gap: 32px;
+			padding: 48px 0 0;
 		}
 
 		.feature {
@@ -229,7 +238,7 @@ const forecastParts = splitAtPlaceholder(forecastBody, 'link');
 		}
 
 		.hero h1 {
-			font-size: 2.375rem; /* 38px */
+			font-size: 2.5rem; /* 40px */
 		}
 
 		.pitch {
@@ -237,7 +246,13 @@ const forecastParts = splitAtPlaceholder(forecastBody, 'link');
 		}
 
 		.features {
-			padding: 44px 0 0;
+			padding: 48px 0 0;
+		}
+	}
+
+	@media (forced-colors: active) {
+		.icon {
+			border-color: CanvasText;
 		}
 	}
 </style>
