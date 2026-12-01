@@ -23,7 +23,7 @@ Eesti Ilm ei kogu isikuandmeid. Rakenduses ei ole:
 - reklaame
 - kolmandate osapoolte analüütika- ega reklaamikoodi
 
-Et rakendus töötaks ootuspäraselt, hoiab see sinu iPhone'is mõnda üksikasja, näiteks iOSi seadetes näidatavat rakenduse versiooni ja aega, millal rakendus sul viimati palus seda hinnata. Need jäävad sinu iPhone-i ja kustutatakse siis, kui rakenduse kustutad.
+Et rakendus töötaks ootuspäraselt, hoiab see sinu iPhone'is mõnda üksikasja, näiteks iOSi seadetes näidatavat rakenduse versiooni ja aega, millal rakendus sul viimati palus seda hinnata. Need jäävad sinu iPhone'i ja kustutatakse siis, kui rakenduse kustutad.
 
 ## Ilmaprognoosi päringud
 
