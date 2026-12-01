@@ -4,7 +4,7 @@ description: Eesti Ilm collects no personal data. How the app and eestiilm.app h
 updated: 2026-12-01
 summary:
   - The app collects no personal data. No accounts, no tracking, no ads and no third-party analytics.
-  - The forecast comes directly from ilmateenistus.ee. Nothing about you is sent to the developer.
+  - The forecast comes directly from ilmateenistus.ee.
   - The app does not use your location.
 ---
 
