@@ -121,12 +121,14 @@ Follow the foundations in [Shiaulis/DesignBook-eestiilm](https://github.com/Shia
 - Tickets are in Linear, team EES, project "Website 1.0", reached through the Orca CLI (`orca linear ... --workspace <id>`).
 - Same Orca workflow as the app repo: the coordinator works on `master` and starts one worker per ticket in its own Orca worktree, on the ticket's git branch name.
 - Local preview for visible changes: when a ticket changes what the site shows or how it looks, the worker starts a local preview in its worktree before reporting, with `npm run dev -- --host --background`. With `--background` the command returns while the server keeps running (without it, Astro only does this when it detects an agent). Astro prints a local URL and a Network URL for testing on a phone on the same Wi-Fi. It picks another port when 4321 is taken, so always use the printed URLs. The worker puts both URLs in its report, and the coordinator gives them to the owner. Wait for the owner's OK before telling them a visible change is ready to deploy; a push itself does not deploy.
-- When the change is pushed or dropped, the coordinator stops that preview with `npx astro dev stop` in the ticket's worktree, then releases the worker and removes the worktree.
+- When the worker has pushed or the change is dropped, the coordinator stops that preview with `npx astro dev stop` in the ticket's worktree, then releases the worker and removes the worktree.
 
 ## Git workflow
 
 - Push straight to `master`, no PRs (owner decision, 2 December 2026). `master` keeps linear history, no force push and no deletion. A push does not deploy, but run `npm test`, `npm run check` and `npm run build` first; CI repeats them.
-- One branch per Linear ticket, named with the ticket's git branch name. To land it, rebase on `origin/master` (`git pull --rebase`), then push to `master`. Never force-push `master`, and never merge `master` into a branch.
+- One local branch per Linear ticket, named with the ticket's git branch name, in its Orca worktree. It exists only because a worktree needs one: never push it to `origin` and never open a PR for it.
+- The worker lands its own ticket: rebase on `origin/master` (`git pull --rebase`), run the checks above, then `git push origin HEAD:master`. If the push is rejected, run `git pull --rebase` again, re-run the checks and push again. Never force-push `master`, and never merge `master` into a branch.
+- Put the ticket ID in the commit message body as `Refs EES-123` (not `Closes`: the coordinator moves the ticket to `Done`).
 - Coding agents commit, push and comment as the `telbin-bot` machine account.
 - Crowdin and Dependabot still open PRs. `.github/CODEOWNERS` requests `@Shiaulis` on them; they are squash-merged.
 - Never create or push tags.
