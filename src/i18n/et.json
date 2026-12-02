@@ -56,8 +56,12 @@
     "description": "Main heading (H1) in the hero on the home page, directly below home_eyebrow. A short, calm pitch in one sentence or phrase."
   },
   "home_pitch": {
-    "message": "Eesti Ilm toob sulle Eesti ilmaprognoosi rahulikus ja lihtsas rakenduses. Kerge ühe pilguga lugeda, nii eesti kui inglise keeles.",
+    "message": "Eesti Ilm toob sulle Eesti ilmaprognoosi rahulikus ja lihtsas rakenduses. Kerge ühepilguheiduga lugeda, nii eesti kui inglise keeles.",
     "description": "Short paragraph in the hero on the home page, directly under home_title. \"Eesti Ilm\" is the app's name: keep it as it is. One or two short sentences."
+  },
+  "home_cta_app_store_alt": {
+    "message": "Laadi alla App Store poest",
+    "description": "Alt text for Apple's official App Store badge in the hero on the home page, linking to Eesti Ilm on the App Store. Screen readers announce this as the link name; match the visible wording on Apple's localized badge and keep \"App Store\" in English."
   },
   "home_cta_testflight": {
     "message": "Proovi beetaversiooni TestFlight-is",
@@ -72,7 +76,7 @@
     "description": "Heading of the first feature column on the home page. Two or three words. Do not imply the app is official."
   },
   "home_feature_forecast_body": {
-    "message": "Päeva- ja ööprognoosid lähipäevadeks koos kohalike temperatuuride ja ilmaoludega paikadele üle Eesti.",
+    "message": "Päeva- ja ööprognoosid lähipäevadeks koos kohalike temperatuuride ja ilmaoludega asukohtade jaoks üle Eesti.",
     "description": "Text in the first feature column on the home page, describing the day-and-night multi-day forecast and local temperatures across Estonia. One sentence. Do not imply the app is official."
   },
   "home_feature_widgets_title": {
@@ -88,7 +92,7 @@
     "description": "Heading of the third feature column on the home page. Two or three words."
   },
   "home_feature_privacy_body": {
-    "message": "Ei vaja registreerumist, pole reklaame ega andmete kogumist. Eesti Ilm ei jälgi sind iial.",
+    "message": "Ei vaja registreerumist, ei sisalda reklaame ega kogu andmeid. Eesti Ilm ei jälgi sind iial.",
     "description": "Text in the third feature column on the home page, matching the privacy policy. \"Eesti Ilm\" is the app's name: keep it as it is. One or two short sentences."
   },
   "page_last_updated": {
