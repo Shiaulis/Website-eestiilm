@@ -10,11 +10,11 @@ summary:
 
 ## Kes vastutab
 
-Eesti Ilma, selle vidinad ja selle veebilehe on teinud Eestis tegutsev sõltumatu rakenduste arendaja Andrius Shiaulis. Kontakt: [support@eestiilm.app](mailto:support@eestiilm.app).
+Eesti Ilma rakenduse, selle vidinad ja käesoleva veebilehe on teinud Eestis tegutsev sõltumatu rakenduste arendaja Andrius Shiaulis. Kontakt: [support@eestiilm.app](mailto:support@eestiilm.app).
 
 ## Rakendus
 
-Rakendus ei kogu kelleltki isikuandmeid, sealhulgas lastelt. Sellel pole kontosid, juurdepääsu asukohale, jälgimist, reklaame ega kolmandate osapoolte analüütika- või reklaamikoodi. Mõningaid rakenduse andmeid hoitakse sinu iPhone'is ja need kustutatakse koos rakendusega.
+Rakendus ei kogu kelleltki isikuandmeid, sealhulgas lastelt. Selles pole kontosid, juurdepääsu asukohale, jälgimist, reklaame ega kolmandate osapoolte analüütika- või reklaamikoodi. Mõningaid rakenduse andmeid hoitakse sinu iPhone'is ja need kustutatakse koos rakenduse kustutamisega.
 
 Rakendusel pole oma serverit. See küsib ilmaprognoosi otse Keskkonnaagentuuri ilmateenistuselt [ilmateenistus.ee](https://www.ilmateenistus.ee/). Päring ei sisalda sinu asukohta, nime ega seadme identifikaatorit. Nagu iga veebileht, näeb ka ilmateenistus.ee sinu IP-aadressi ja päringu aega ning käsitleb neid oma privaatsuspoliitika järgi. Eesti Ilm ei ole Keskkonnaagentuuriga seotud.
 
