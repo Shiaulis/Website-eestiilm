@@ -109,6 +109,7 @@ Follow the foundations in [Shiaulis/DesignBook-eestiilm](https://github.com/Shia
 - `.app` domains are HTTPS-only (HSTS preloaded): the site works only once the SSL certificate is active.
 - Deploys run from GitHub Actions on push to `master` (`.github/workflows/deploy.yml`): check, test and build with Astro, then rsync `dist/` over SSH to the server. SSH details are GitHub secrets (`SSH_PRIVATE_KEY`, `SSH_KNOWN_HOSTS`, `SSH_HOST`, `SSH_PORT`, `SSH_USER`, `SSH_TARGET_DIR`), never in the repo.
 - Do not delete `.well-known/` on the server: it holds SSL validation files. The rsync step excludes it.
+- Do not delete `design/` on the server either: the Eesti Ilm Design Book ([Shiaulis/DesignBook-eestiilm](https://github.com/Shiaulis/DesignBook-eestiilm)) deploys there from its own repo and is served at `/design/` (English only). The rsync step excludes it with `--exclude='design/'`, and the footer links to it.
 
 ## Content rules
 

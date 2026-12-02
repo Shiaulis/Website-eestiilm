@@ -1,7 +1,15 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { getLocale, splitAtPlaceholder, useTranslations } from '../i18n';
-import { DATA_SOURCE_NAME, DATA_SOURCE_URL, GITHUB_URL, SITE_NAME } from '../site';
+import {
+	AUTHOR_NAME,
+	AUTHOR_URL,
+	DATA_SOURCE_NAME,
+	DATA_SOURCE_URL,
+	DESIGN_BOOK_PATH,
+	GITHUB_URL,
+	SITE_NAME,
+} from '../site';
 
 const locale = getLocale(Astro.currentLocale);
 const t = useTranslations(locale);
@@ -10,6 +18,9 @@ const year = new Date().getFullYear();
 // The data credit has a {link} placeholder for the link to the data source.
 const credit = t('footer_data_credit');
 const creditParts = splitAtPlaceholder(credit, 'link');
+// The author credit has a {link} placeholder for the link to the author's website.
+const madeBy = t('footer_made_by');
+const madeByParts = splitAtPlaceholder(madeBy, 'link');
 ---
 
 <div class="container">
@@ -18,6 +29,8 @@ const creditParts = splitAtPlaceholder(credit, 'link');
 			<li><a href={getRelativeLocaleUrl(locale, '/support/')}>{t('nav_support')}</a></li>
 			<li><a href={getRelativeLocaleUrl(locale, '/privacy/')}>{t('nav_privacy')}</a></li>
 			<li><a href={GITHUB_URL}>{t('footer_source_code')}</a></li>
+			{/* The design book is English only, so every locale links to the same URL. */}
+			<li><a href={DESIGN_BOOK_PATH} hreflang="en">{t('footer_design_book')}</a></li>
 		</ul>
 		<p class="credit">
 			{
@@ -32,7 +45,20 @@ const creditParts = splitAtPlaceholder(credit, 'link');
 				)
 			}
 		</p>
-		<p class="copyright">© {year} {SITE_NAME}</p>
+		<p class="copyright">
+			© {year} {SITE_NAME} ·{' '}
+			{
+				madeByParts ? (
+					<>
+						{madeByParts[0]}
+						<a href={AUTHOR_URL}>{AUTHOR_NAME}</a>
+						{madeByParts[1]}
+					</>
+				) : (
+					madeBy
+				)
+			}
+		</p>
 	</footer>
 </div>
 
