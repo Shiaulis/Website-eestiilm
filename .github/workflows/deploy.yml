@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - master  # Run this workflow on master branch updates
+  workflow_dispatch:  # Run it by hand too, e.g. after DesignBook-eestiilm changes
 
 permissions:
   contents: read
@@ -38,6 +39,22 @@ jobs:
       - name: Build Astro project
         run: npm run build
 
+      # The design book (Shiaulis/DesignBook-eestiilm) is served at /design/. Bundling it here
+      # means only this repo holds the server's SSH secrets. Re-run this workflow by hand
+      # (workflow_dispatch) to publish design book changes.
+      - name: Check out design book
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Shiaulis/DesignBook-eestiilm
+          path: _designbook
+          persist-credentials: false
+
+      - name: Add design book to dist/design/
+        run: |
+          mkdir -p dist/design
+          cp _designbook/index.html dist/design/
+          cp -R _designbook/assets dist/design/
+
       - name: Set up SSH
         env:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
@@ -53,11 +70,11 @@ jobs:
           SSH_PORT: ${{ secrets.SSH_PORT }}
           SSH_USER: ${{ secrets.SSH_USER }}
           SSH_TARGET_DIR: ${{ secrets.SSH_TARGET_DIR }}
-        # -c compares checksums (Astro rewrites every mtime), --delete removes stale files,
-        # .well-known/ is excluded so SSL/ACME files on the server are never deleted, and design/
-        # because the design book (Shiaulis/DesignBook-eestiilm) deploys there from its own repo.
+        # -c compares checksums (Astro rewrites every mtime), --delete removes stale files
+        # (design/ included, since it is part of dist/ now), and .well-known/ is excluded so
+        # SSL/ACME files on the server are never deleted.
         run: >-
-          rsync -rlcz --delete --chmod=D755,F644 --exclude='.well-known/' --exclude='design/' --itemize-changes
+          rsync -rlcz --delete --chmod=D755,F644 --exclude='.well-known/' --itemize-changes
           -e "ssh -i $HOME/.ssh/deploy_key -p $SSH_PORT -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts -o BatchMode=yes"
           dist/ "$SSH_USER@$SSH_HOST:$SSH_TARGET_DIR/"
 
