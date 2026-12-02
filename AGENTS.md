@@ -4,7 +4,7 @@
 
 The website for Eesti Ilm, an iOS weather app for Estonia, at [eestiilm.app](https://eestiilm.app). It introduces the app and hosts the pages App Store Connect requires: a privacy policy and a support page. The app itself lives in a separate repo, [Shiaulis/Eesti-Ilm](https://github.com/Shiaulis/Eesti-Ilm).
 
-This file describes the setup; update it in the same PR that changes the setup.
+This file describes the setup; update it in the same commit that changes the setup.
 
 ## Communication
 
@@ -14,7 +14,7 @@ The owner is an iOS developer, not primarily a web developer. On every web chang
 
 - [Astro](https://astro.build), static output only (no server rendering). No client-side JavaScript unless a feature needs it.
 - Node.js 24 in CI.
-- Commands: `npm run dev` (local server), `npm run check` (type check), `npm test` (unit tests with Node's built-in test runner), `npm run build` (writes `dist/`). CI runs check, test and build on every PR.
+- Commands: `npm run dev` (local server), `npm run check` (type check), `npm test` (unit tests with Node's built-in test runner), `npm run build` (writes `dist/`). CI runs check, test and build on every push and PR.
 - The deploy setup follows the owner's other Astro site, [Shiaulis/Website-telbin.dev](https://github.com/Shiaulis/Website-telbin.dev): reuse its patterns (workflows, `.htaccess`, SHA-pinned actions) instead of inventing new ones.
 
 ## Layout
@@ -70,10 +70,10 @@ Follow the foundations in [Shiaulis/DesignBook-eestiilm](https://github.com/Shia
 
 - English (`en`, default) and Estonian (`et`) only, matching the app. Do not add other languages.
 - Estonian is translated in Crowdin, like the app. Crowdin syncs `master` through its GitHub integration, using `crowdin.yml`, and opens PRs titled "Update translations from Crowdin" from its service branch. English source text lives in files listed in `crowdin.yml` (today `src/i18n/en.json` and `src/content/pages/en/*.md`), never hard-coded in templates.
-- Add new English text to a source file in `crowdin.yml`, and add new source files to `crowdin.yml` in the same PR.
-- Crowdin-first workflow (owner decision, 27 November 2026): a PR changes English only, and the Estonian is translated in Crowdin.
-  1. A PR adds or changes English only (`src/i18n/en.json`, `src/content/pages/en/*.md`). It doesn't touch `src/i18n/et.json` or `src/content/pages/et/`.
-  2. After merge, Crowdin syncs the new strings.
+- Add new English text to a source file in `crowdin.yml`, and add new source files to `crowdin.yml` in the same commit.
+- Crowdin-first workflow (owner decision, 27 November 2026): a change touches English only, and the Estonian is translated in Crowdin.
+  1. A commit adds or changes English only (`src/i18n/en.json`, `src/content/pages/en/*.md`). It doesn't touch `src/i18n/et.json` or `src/content/pages/et/`.
+  2. After the push to `master`, Crowdin syncs the new strings.
   3. An agent signed in to the Crowdin MCP connector as telbin-bot (Translator role) adds the Estonian string by string, using each string's description as context. It never approves.
   4. Crowdin exports unapproved translations too, so its "Update translations from Crowdin" PR brings the AI Estonian in right away. Merge it once no source string is left untranslated in the Estonian files (English kept on purpose, such as iOS setting names, is fine); approval is not required. The AI Estonian is live before review.
   5. The owner or proofreader approves or corrects the Estonian in Crowdin whenever they can. Corrections come back in Crowdin's next PR.
@@ -120,18 +120,16 @@ Follow the foundations in [Shiaulis/DesignBook-eestiilm](https://github.com/Shia
 
 - Tickets are in Linear, team EES, project "Website 1.0", reached through the Orca CLI (`orca linear ... --workspace <id>`).
 - Same Orca workflow as the app repo: the coordinator works on `master` and starts one worker per ticket in its own Orca worktree, on the ticket's git branch name.
-- Local preview for visible changes: when a ticket changes what the site shows or how it looks, the worker starts a local preview in its worktree before reporting, with `npm run dev -- --host --background`. With `--background` the command returns while the server keeps running (without it, Astro only does this when it detects an agent). Astro prints a local URL and a Network URL for testing on a phone on the same Wi-Fi. It picks another port when 4321 is taken, so always use the printed URLs. The worker puts both URLs in its report, and the coordinator gives them to the owner with the PR link. The URLs stay out of the PR description, because they only work on the owner's machine.
-- When the PR is merged or closed, the coordinator stops that preview with `npx astro dev stop` in the ticket's worktree, then releases the worker and removes the worktree.
+- Local preview for visible changes: when a ticket changes what the site shows or how it looks, the worker starts a local preview in its worktree before reporting, with `npm run dev -- --host --background`. With `--background` the command returns while the server keeps running (without it, Astro only does this when it detects an agent). Astro prints a local URL and a Network URL for testing on a phone on the same Wi-Fi. It picks another port when 4321 is taken, so always use the printed URLs. The worker puts both URLs in its report, and the coordinator gives them to the owner. Wait for the owner's OK before pushing a visible change, because a push to `master` deploys.
+- When the change is pushed or dropped, the coordinator stops that preview with `npx astro dev stop` in the ticket's worktree, then releases the worker and removes the worktree.
 
 ## Git workflow
 
-- `master` is protected: changes land through a PR with one approval, squash merges only. The CI check `verify` must pass before merging, but the branch need not be up to date, because Crowdin can't rebase its branch.
-- `.github/CODEOWNERS` assigns `*` to `@Shiaulis`, so GitHub automatically requests review on every PR.
-- One branch per Linear ticket, named with the ticket's git branch name.
-- Coding agents commit, push, open PRs and comment as the `telbin-bot` machine account. They never approve or directly merge PRs.
-- Open PRs against `master` ready for review (no `--draft`). Fix CI failures and review findings with follow-up commits on the same PR.
-- Rebase on `origin/master` and push with `--force-with-lease`; never merge `master` into a branch.
-- Never push to `master`. Never create or push tags.
+- Push straight to `master`, no PRs (owner decision, 2 December 2026). `master` keeps linear history, no force push and no deletion. A push deploys, so run `npm test`, `npm run check` and `npm run build` first.
+- One branch per Linear ticket, named with the ticket's git branch name. To land it, rebase on `origin/master` (`git pull --rebase`), then push to `master`. Never force-push `master`, and never merge `master` into a branch.
+- Coding agents commit, push and comment as the `telbin-bot` machine account.
+- Crowdin and Dependabot still open PRs. `.github/CODEOWNERS` requests `@Shiaulis` on them; they are squash-merged.
+- Never create or push tags.
 
 ## Conventions
 
