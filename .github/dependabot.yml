@@ -1,0 +1,22 @@
+# Keeps the SHA-pinned actions and npm packages current: at most one PR per ecosystem a month.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      npm:
+        patterns: ["*"]
+    ignore:
+      # @astrojs/check supports TypeScript 5.x/6.x only (peerDependencies).
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]

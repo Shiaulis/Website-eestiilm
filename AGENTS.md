@@ -13,9 +13,9 @@ The owner is an iOS developer, not primarily a web developer. On every web chang
 ## Stack
 
 - [Astro](https://astro.build), static output only (no server rendering). No client-side JavaScript unless a feature needs it.
-- Node.js 24 in CI.
-- Commands: `npm run dev` (local server), `npm run check` (type check), `npm test` (unit tests with Node's built-in test runner), `npm run build` (writes `dist/`). CI runs check, test and build on every push to `master` and on every PR. A push does not deploy.
-- The deploy setup follows the owner's other Astro site, [Shiaulis/Website-telbin.dev](https://github.com/Shiaulis/Website-telbin.dev): reuse its patterns (workflows, `.htaccess`, SHA-pinned actions) instead of inventing new ones.
+- Node.js 24 (`.node-version`, which CI and deploy read).
+- Commands: `npm run dev` (local server), `npm run check` (type check), `npm test` (unit tests with Node's built-in test runner), `npm run build` (writes `dist/`), `npm run verify` (check, test and build in one). CI runs `npm run verify` on every push to `master` and on every PR. A push does not deploy.
+- CI and deploy workflows follow the shared pattern in telbin-home `docs/web-stack.md`, the same in all three websites; the design book step is this site's only addition. Reuse it instead of inventing new ones.
 
 ## Layout
 
@@ -107,7 +107,7 @@ Follow the foundations in [Shiaulis/DesignBook-eestiilm](https://github.com/Shia
 
 - Hostinger web hosting (shared plan). The domain `eestiilm.app` is registered at Hostinger.
 - `.app` domains are HTTPS-only (HSTS preloaded): the site works only once the SSL certificate is active.
-- Deploys are manual (owner decision, 2 December 2026). The owner starts `.github/workflows/deploy.yml` from GitHub > Actions > Deploy to Hostinger > **Run workflow** (`workflow_dispatch`); a push never deploys. It runs only from `master` (a run started on another branch is skipped). Agents never start a deploy unless the owner asks. The workflow does: check, test and build with Astro, add the design book to `dist/design/`, then rsync `dist/` over SSH to the server with `--delete`. SSH details are GitHub secrets (`SSH_PRIVATE_KEY`, `SSH_KNOWN_HOSTS`, `SSH_HOST`, `SSH_PORT`, `SSH_USER`, `SSH_TARGET_DIR`), never in the repo.
+- Deploys are manual (owner decision, 2 December 2026). The owner starts `.github/workflows/deploy.yml` from GitHub > Actions > Deploy to Hostinger > **Run workflow** (`workflow_dispatch`); a push never deploys. It runs only from `master` (a run started on another branch is skipped). Agents never start a deploy unless the owner asks. The workflow does: `npm run verify`, add the design book to `dist/design/`, then rsync `dist/` over SSH to the server with `--delete`. SSH details are GitHub secrets (`SSH_PRIVATE_KEY`, `SSH_KNOWN_HOSTS`, `SSH_HOST`, `SSH_PORT`, `SSH_USER`, `SSH_TARGET_DIR`), never in the repo.
 - Do not delete `.well-known/` on the server: it holds SSL validation files. The rsync step excludes it.
 - The Eesti Ilm Design Book ([Shiaulis/DesignBook-eestiilm](https://github.com/Shiaulis/DesignBook-eestiilm), public) is served at `/design/` (English only), and the footer links to it. This workflow deploys it: after the build it checks out the design book's default branch into `_designbook` and copies its `index.html` and `assets/` into `dist/design/`. So the design book repo needs no deploy workflow or SSH secrets of its own. Its changes go live on the next deploy, so run this workflow by hand after the design book changes. Because `design/` is part of `dist/`, rsync `--delete` removes stale files there too.
 
@@ -125,12 +125,12 @@ Follow the foundations in [Shiaulis/DesignBook-eestiilm](https://github.com/Shia
 
 ## Git workflow
 
-- Push straight to `master`, no PRs (owner decision, 2 December 2026). `master` keeps linear history, no force push and no deletion. A push does not deploy, but run `npm test`, `npm run check` and `npm run build` first; CI repeats them.
+- Push straight to `master`, no PRs (owner decision, 2 December 2026). `master` keeps linear history, no force push and no deletion. A push does not deploy, but run `npm run verify` first; CI repeats it.
 - One local branch per Linear ticket, named with the ticket's git branch name, in its Orca worktree. It exists only because a worktree needs one: never push it to `origin` and never open a PR for it.
-- The worker lands its own ticket: rebase on `origin/master` (`git pull --rebase`), run the checks above, then `git push origin HEAD:master`. If the push is rejected, run `git pull --rebase` again, re-run the checks and push again. Never force-push `master`, and never merge `master` into a branch.
+- The worker lands its own ticket: rebase on `origin/master` (`git pull --rebase`), run `npm run verify`, then `git push origin HEAD:master`. If the push is rejected, run `git pull --rebase` again, re-run the checks and push again. Never force-push `master`, and never merge `master` into a branch.
 - Put the ticket ID in the commit message body as `Refs EES-123` (not `Closes`: the coordinator moves the ticket to `Done`).
 - Coding agents commit, push and comment as the `telbin-bot` machine account.
-- Crowdin and Dependabot still open PRs. `.github/CODEOWNERS` requests `@Shiaulis` on them; they are squash-merged.
+- Crowdin and Dependabot (monthly, grouped) still open PRs. `.github/CODEOWNERS` requests `@Shiaulis` on them; they are squash-merged.
 - Never create or push tags.
 
 ## Conventions

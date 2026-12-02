@@ -1,12 +1,10 @@
-name: CI Checks
+name: CI
 
+# Checks every push and PR (Crowdin, Dependabot). Never deploys: see deploy.yml.
 on:
   push:
-    branches:
-      - master  # Checks run on every push; deploying is a separate, manual workflow
+    branches: [master]
   pull_request:
-    branches:
-      - master  # Crowdin and Dependabot still open PRs
 
 permissions:
   contents: read
@@ -18,25 +16,17 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 10
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Install Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 24
-          cache: 'npm'
+          persist-credentials: false
 
-      - name: Install dependencies
-        run: npm ci
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: npm
 
-      - name: Check Astro project
-        run: npm run check
+      - run: npm ci
 
-      - name: Run tests
-        run: npm test
-
-      - name: Build Astro project
-        run: npm run build
+      - run: npm run verify

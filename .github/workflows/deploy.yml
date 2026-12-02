@@ -1,82 +1,62 @@
-name: Deploy to Hostinger via rsync over SSH
+name: Deploy to Hostinger
 
+# Manual only: Actions > Deploy to Hostinger > Run workflow (branch master). A push never deploys.
 on:
-  workflow_dispatch:  # Manual only: Actions tab > Deploy to Hostinger > Run workflow (branch master)
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.ref == 'refs/heads/master' && 'deploy-master' || format('deploy-{0}', github.ref) }}
+  group: deploy
   cancel-in-progress: false
 
 jobs:
-  build:
-    # Deploy only master: a manual run started on another branch is skipped.
+  deploy:
+    # A run started from any other branch is skipped.
     if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
-
+    timeout-minutes: 15
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Install Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 24
-          cache: 'npm'
+          persist-credentials: false
 
-      - name: Install dependencies
-        run: npm ci
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: npm
 
-      - name: Check Astro project
-        run: npm run check
+      - run: npm ci
 
-      - name: Run tests
-        run: npm test
-
-      - name: Build Astro project
-        run: npm run build
+      - run: npm run verify
 
       # The design book (Shiaulis/DesignBook-eestiilm) is served at /design/. Bundling it here
-      # means only this repo holds the server's SSH secrets. Run this workflow by hand
-      # to publish design book changes.
-      - name: Check out design book
+      # keeps the server's SSH secrets in this repo only. Run this workflow after a design book change.
+      - name: Add design book to dist/design/
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Shiaulis/DesignBook-eestiilm
           path: _designbook
           persist-credentials: false
-
-      - name: Add design book to dist/design/
-        run: |
+      - run: |
           mkdir -p dist/design
           cp _designbook/index.html dist/design/
           cp -R _designbook/assets dist/design/
 
-      - name: Set up SSH
+      # -c compares checksums (Astro rewrites every mtime), --delete removes stale files,
+      # and .well-known/ is excluded so SSL/ACME files on the server are never deleted.
+      - name: Upload dist/ with rsync over SSH
         env:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
           SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
-        run: |
-          install -d -m 700 ~/.ssh
-          (umask 077; printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key)
-          (umask 077; printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts)
-
-      - name: Deploy via rsync over SSH
-        env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
           SSH_PORT: ${{ secrets.SSH_PORT }}
           SSH_USER: ${{ secrets.SSH_USER }}
           SSH_TARGET_DIR: ${{ secrets.SSH_TARGET_DIR }}
-        # -c compares checksums (Astro rewrites every mtime), --delete removes stale files
-        # (design/ included, since it is part of dist/ now), and .well-known/ is excluded so
-        # SSL/ACME files on the server are never deleted.
-        run: >-
-          rsync -rlcz --delete --chmod=D755,F644 --exclude='.well-known/' --itemize-changes
-          -e "ssh -i $HOME/.ssh/deploy_key -p $SSH_PORT -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/known_hosts -o BatchMode=yes"
-          dist/ "$SSH_USER@$SSH_HOST:$SSH_TARGET_DIR/"
-
-      - name: Remove SSH key
-        if: always()
-        run: rm -f ~/.ssh/deploy_key
+        run: |
+          install -d -m 700 ~/.ssh
+          (umask 077; printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key; printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts)
+          rsync -rlcz --delete --chmod=D755,F644 --exclude='.well-known/' --itemize-changes \
+            -e "ssh -i $HOME/.ssh/deploy_key -p $SSH_PORT -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o BatchMode=yes" \
+            dist/ "$SSH_USER@$SSH_HOST:$SSH_TARGET_DIR/"
