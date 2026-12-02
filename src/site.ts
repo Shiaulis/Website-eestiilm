@@ -12,3 +12,9 @@ export const TESTFLIGHT_URL = 'https://testflight.apple.com/join/xlLG9DS9';
 // The forecast's data source, credited in the footer. Eesti Ilm is not affiliated with it.
 export const DATA_SOURCE_URL = 'https://www.ilmateenistus.ee/';
 export const DATA_SOURCE_NAME = 'ilmateenistus.ee';
+// The Eesti Ilm Design Book, linked in the footer. It is English only and deploys to /design/ from
+// its own repo (Shiaulis/DesignBook-eestiilm), so this site's deploy leaves that folder alone.
+export const DESIGN_BOOK_PATH = '/design/';
+// The author's website, credited in the footer.
+export const AUTHOR_URL = 'https://telbin.dev';
+export const AUTHOR_NAME = 'telbin.dev';
