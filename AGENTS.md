@@ -14,7 +14,7 @@ The owner is an iOS developer, not primarily a web developer. On every web chang
 
 - [Astro](https://astro.build), static output only (no server rendering). No client-side JavaScript unless a feature needs it.
 - Node.js 24 in CI.
-- Commands: `npm run dev` (local server), `npm run check` (type check), `npm test` (unit tests with Node's built-in test runner), `npm run build` (writes `dist/`). CI runs check, test and build on every push and PR.
+- Commands: `npm run dev` (local server), `npm run check` (type check), `npm test` (unit tests with Node's built-in test runner), `npm run build` (writes `dist/`). CI runs check, test and build on every push to `master` and on every PR. A push does not deploy.
 - The deploy setup follows the owner's other Astro site, [Shiaulis/Website-telbin.dev](https://github.com/Shiaulis/Website-telbin.dev): reuse its patterns (workflows, `.htaccess`, SHA-pinned actions) instead of inventing new ones.
 
 ## Layout
@@ -107,7 +107,7 @@ Follow the foundations in [Shiaulis/DesignBook-eestiilm](https://github.com/Shia
 
 - Hostinger web hosting (shared plan). The domain `eestiilm.app` is registered at Hostinger.
 - `.app` domains are HTTPS-only (HSTS preloaded): the site works only once the SSL certificate is active.
-- Deploys run from GitHub Actions on push to `master`, or by hand with **Run workflow** (`workflow_dispatch`) (`.github/workflows/deploy.yml`), only from `master` (a run started on another branch is skipped): check, test and build with Astro, add the design book to `dist/design/`, then rsync `dist/` over SSH to the server with `--delete`. SSH details are GitHub secrets (`SSH_PRIVATE_KEY`, `SSH_KNOWN_HOSTS`, `SSH_HOST`, `SSH_PORT`, `SSH_USER`, `SSH_TARGET_DIR`), never in the repo.
+- Deploys are manual (owner decision, 2 December 2026). The owner starts `.github/workflows/deploy.yml` from GitHub > Actions > Deploy to Hostinger > **Run workflow** (`workflow_dispatch`); a push never deploys. It runs only from `master` (a run started on another branch is skipped). Agents never start a deploy unless the owner asks. The workflow does: check, test and build with Astro, add the design book to `dist/design/`, then rsync `dist/` over SSH to the server with `--delete`. SSH details are GitHub secrets (`SSH_PRIVATE_KEY`, `SSH_KNOWN_HOSTS`, `SSH_HOST`, `SSH_PORT`, `SSH_USER`, `SSH_TARGET_DIR`), never in the repo.
 - Do not delete `.well-known/` on the server: it holds SSL validation files. The rsync step excludes it.
 - The Eesti Ilm Design Book ([Shiaulis/DesignBook-eestiilm](https://github.com/Shiaulis/DesignBook-eestiilm), public) is served at `/design/` (English only), and the footer links to it. This workflow deploys it: after the build it checks out the design book's default branch into `_designbook` and copies its `index.html` and `assets/` into `dist/design/`. So the design book repo needs no deploy workflow or SSH secrets of its own. Its changes go live on the next deploy, so run this workflow by hand after the design book changes. Because `design/` is part of `dist/`, rsync `--delete` removes stale files there too.
 
@@ -120,12 +120,12 @@ Follow the foundations in [Shiaulis/DesignBook-eestiilm](https://github.com/Shia
 
 - Tickets are in Linear, team EES, project "Website 1.0", reached through the Orca CLI (`orca linear ... --workspace <id>`).
 - Same Orca workflow as the app repo: the coordinator works on `master` and starts one worker per ticket in its own Orca worktree, on the ticket's git branch name.
-- Local preview for visible changes: when a ticket changes what the site shows or how it looks, the worker starts a local preview in its worktree before reporting, with `npm run dev -- --host --background`. With `--background` the command returns while the server keeps running (without it, Astro only does this when it detects an agent). Astro prints a local URL and a Network URL for testing on a phone on the same Wi-Fi. It picks another port when 4321 is taken, so always use the printed URLs. The worker puts both URLs in its report, and the coordinator gives them to the owner. Wait for the owner's OK before pushing a visible change, because a push to `master` deploys.
+- Local preview for visible changes: when a ticket changes what the site shows or how it looks, the worker starts a local preview in its worktree before reporting, with `npm run dev -- --host --background`. With `--background` the command returns while the server keeps running (without it, Astro only does this when it detects an agent). Astro prints a local URL and a Network URL for testing on a phone on the same Wi-Fi. It picks another port when 4321 is taken, so always use the printed URLs. The worker puts both URLs in its report, and the coordinator gives them to the owner. Wait for the owner's OK before telling them a visible change is ready to deploy; a push itself does not deploy.
 - When the change is pushed or dropped, the coordinator stops that preview with `npx astro dev stop` in the ticket's worktree, then releases the worker and removes the worktree.
 
 ## Git workflow
 
-- Push straight to `master`, no PRs (owner decision, 2 December 2026). `master` keeps linear history, no force push and no deletion. A push deploys, so run `npm test`, `npm run check` and `npm run build` first.
+- Push straight to `master`, no PRs (owner decision, 2 December 2026). `master` keeps linear history, no force push and no deletion. A push does not deploy, but run `npm test`, `npm run check` and `npm run build` first; CI repeats them.
 - One branch per Linear ticket, named with the ticket's git branch name. To land it, rebase on `origin/master` (`git pull --rebase`), then push to `master`. Never force-push `master`, and never merge `master` into a branch.
 - Coding agents commit, push and comment as the `telbin-bot` machine account.
 - Crowdin and Dependabot still open PRs. `.github/CODEOWNERS` requests `@Shiaulis` on them; they are squash-merged.

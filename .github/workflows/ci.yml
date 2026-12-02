@@ -1,9 +1,12 @@
 name: CI Checks
 
 on:
+  push:
+    branches:
+      - master  # Checks run on every push; deploying is a separate, manual workflow
   pull_request:
     branches:
-      - master
+      - master  # Crowdin and Dependabot still open PRs
 
 permissions:
   contents: read

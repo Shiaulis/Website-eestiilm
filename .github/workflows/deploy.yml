@@ -1,10 +1,7 @@
 name: Deploy to Hostinger via rsync over SSH
 
 on:
-  push:
-    branches:
-      - master  # Run this workflow on master branch updates
-  workflow_dispatch:  # Run it by hand too, e.g. after DesignBook-eestiilm changes
+  workflow_dispatch:  # Manual only: Actions tab > Deploy to Hostinger > Run workflow (branch master)
 
 permissions:
   contents: read
@@ -42,8 +39,8 @@ jobs:
         run: npm run build
 
       # The design book (Shiaulis/DesignBook-eestiilm) is served at /design/. Bundling it here
-      # means only this repo holds the server's SSH secrets. Re-run this workflow by hand
-      # (workflow_dispatch) to publish design book changes.
+      # means only this repo holds the server's SSH secrets. Run this workflow by hand
+      # to publish design book changes.
       - name: Check out design book
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
