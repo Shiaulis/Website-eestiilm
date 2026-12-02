@@ -10,19 +10,19 @@ summary:
 
 ## Kes vastutab
 
-Eesti Ilma, selle vidinad ja selle veebilehe on teinud Eestis tegutsev sõltumatu rakenduste arendaja Andrius Shiaulis. Kontakt: [support@eestiilm.app](mailto:support@eestiilm.app).
+Eesti Ilma rakenduse, selle vidinad ja käesoleva veebilehe on teinud Eestis tegutsev sõltumatu rakenduste arendaja Andrius Shiaulis. Kontakt: [support@eestiilm.app](mailto:support@eestiilm.app).
 
 ## Rakendus
 
-Rakendus ei kogu kelleltki isikuandmeid, sealhulgas lastelt. Sellel pole kontosid, juurdepääsu asukohale, jälgimist, reklaame ega kolmandate osapoolte analüütika- või reklaamikoodi. Mõningaid rakenduse andmeid hoitakse sinu iPhone'is ja need kustutatakse koos rakendusega.
+Rakendus ei kogu kelleltki isikuandmeid, sealhulgas lastelt. Selles pole kontosid, juurdepääsu asukohale, jälgimist, reklaame ega kolmandate osapoolte analüütika- või reklaamikoodi. Mõningaid rakenduse andmeid hoitakse sinu iPhone'is ja need kustutatakse koos rakenduse kustutamisega.
 
-Rakendusel pole oma serverit. See küsib ilmaprognoosi otse Keskkonnaagentuuri ilmateenistuselt [ilmateenistus.ee](https://www.ilmateenistus.ee/). Päring ei sisalda sinu asukohta, nime ega seadme identifikaatorit. Nagu iga veebileht, näeb ka ilmateenistus.ee sinu IP-aadressi ja päringu aega ning käsitleb neid oma privaatsuspoliitika järgi. Eesti Ilm ei ole Keskkonnaagentuuriga seotud.
+Rakendusel pole oma serverit. See küsib ilmaprognoosi otse Keskkonnaagentuuri ilmateenistuselt [ilmateenistus.ee](https://www.ilmateenistus.ee/). Päring ei sisalda sinu asukohta, nime ega seadme identifikaatorit. Nagu iga veebileht, näeb ka ilmateenistus.ee sinu IP-aadressi ja päringu aega ning käsitleb neid oma privaatsuspoliitika järgi. Eesti Ilma rakendus ei ole Keskkonnaagentuuriga seotud.
 
-Kui jagad iPhone'i analüüsiandmeid (Seaded › Privaatsus ja turvalisus › Analüüs ja täiustused), saadab Apple arendajale anonüümseid krahhiaruandeid ja kasutusstatistikat. Neid kasutatakse ainult rakenduse vigade parandamiseks.
+Kui jagad iPhone'i analüüsiandmeid (Seaded › Privaatsus ja turvalisus › Analüüs ja täiustused), saadab Apple arendajale anonüümseid aruandeid rakenduse kokku jooksmise kohta ja kasutusstatistikat. Neid kasutatakse ainult rakenduse vigade parandamiseks.
 
 ## See veebileht
 
-eestiilm.app ei kasuta küpsiseid ega analüütikat ega tee päringuid kolmandatele osapooltele. Selle majutaja Hostinger peab tavapäraseid serverilogisid (IP-aadress, leht, brauser ja aeg), et veebilehte töös hoida ja kaitsta.
+eestiilm.app ei kasuta küpsiseid ega analüütikat ega tee päringuid kolmandatele osapooltele. Rakenduse majutaja Hostinger peab tavapäraseid serverilogisid (IP-aadress, leht, brauser ja aeg), et veebilehte töös hoida ja kaitsta.
 
 ## Sinu õigused
 
@@ -30,4 +30,4 @@ Isikuandmete kaitse üldmääruse (GDPR) alusel võid küsida, milliseid isikuan
 
 ## Muudatused
 
-Muudatused avaldatakse sellel lehel koos uue kuupäevaga reas „Viimati uuendatud“. Kui ingliskeelne ja eestikeelne versioon erinevad, kehtib ingliskeelne versioon.
+Muudatused avaldatakse sellel lehel koos uue kuupäevaga real „Viimati uuendatud“. Kui ingliskeelne ja eestikeelne versioon erinevad, lähtutakse ingliskeelsest tekstist.
