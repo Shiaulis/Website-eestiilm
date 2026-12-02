@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: deploy-${{ github.ref }}
+  group: ${{ github.ref == 'refs/heads/master' && 'deploy-master' || format('deploy-{0}', github.ref) }}
   cancel-in-progress: false
 
 jobs:
