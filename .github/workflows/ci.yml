@@ -30,3 +30,28 @@ jobs:
       - run: npm ci
 
       - run: npm run verify
+
+  # GitHub emails a failed run only to whoever pushed, so a failure from telbin-bot or
+  # another agent would go unseen. This opens an issue assigned to the owner instead, or
+  # comments on the one already open. Close the issue once the branch is green again.
+  notify:
+    needs: verify
+    if: failure() && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          body="CI failed on \`$GITHUB_REF_NAME\` at $GITHUB_SHA, pushed by @$ACTOR: $RUN_URL"
+          open=$(gh issue list --state open --search 'in:title "CI is failing on"' --json number --jq '.[0].number')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body "$body"
+          else
+            gh issue create --title "CI is failing on $GITHUB_REF_NAME" --assignee Shiaulis --body "$body"
+          fi
