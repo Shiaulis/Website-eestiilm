@@ -2,6 +2,8 @@
 
 ## Overview
 
+Shared rules for all telbin.dev repos (git, web stack, Eesti Ilm product docs) live in [telbin-home](https://github.com/Shiaulis/telbin-home) (`AGENTS.md`, `docs/`). This file holds only what is specific to this repo and wins for work inside it.
+
 The website for Eesti Ilm, an iOS weather app for Estonia, at [eestiilm.app](https://eestiilm.app). It introduces the app and hosts the pages App Store Connect requires: a privacy policy and a support page. The app itself lives in a separate repo, [Shiaulis/Eesti-Ilm](https://github.com/Shiaulis/Eesti-Ilm).
 
 This file describes the setup; update it in the same commit that changes the setup.
@@ -83,7 +85,7 @@ Follow the foundations in [Shiaulis/DesignBook-eestiilm](https://github.com/Shia
 - "Export only approved" is off in the Crowdin project on purpose, so unreviewed AI Estonian can go live. Turning it on later, once everything is approved, would make only approved text live.
 - A Crowdin PR conflicts with `master` when its `l10n_master` branch was built from an older `master` that has since changed the same file: Crowdin only adds commits on top, so the conflict doesn't clear. Close the PR, delete `l10n_master`, then click **Sync Now** in the Crowdin project's GitHub integration to get a fresh PR from the current `master`; translations live in Crowdin, so nothing is lost. Never use **Sync Translations to Crowdin** in its menu: it uploads the repo's Estonian into Crowdin, the repository import that is off on purpose.
 - UI strings: `src/i18n/en.json` is in Crowdin's Chrome JSON format (`type: chrome` in `crowdin.yml`). Keys are flat, lowercase `snake_case` (`a-z`, `0-9`, `_`), grouped by a prefix such as `nav_` or `footer_`; no nesting and no dots. Each key holds `{ "message": "...", "description": "..." }`. Read them with `t('nav_privacy')` from `useTranslations(locale)` in `src/i18n`. `skip_untranslated_strings: true` makes Crowdin leave untranslated strings out of `et.json` (or export them empty); the helper treats empty and missing Estonian strings as untranslated and shows English instead. `npm test` covers this. It also checks the shape of `et.json` (the same key rules as `en.json`, and exactly `message` and `description` in each entry, both strings), without comparing the two files.
-- Every new UI string needs a `description`, like the app's translator comments: where it appears on the site, what it is (link, heading, button, alt text, screen reader label), any length limit, what each placeholder (`{link}`, `{date}`) becomes, and any related string that must match. Crowdin shows it to translators, and it is also the context for the AI Estonian translation (EES-129). Update the description when a string's use changes. `npm test` fails on a string without one.
+- Every new UI string needs a `description`, like the app's translator comments: where it appears on the site, what it is (link, heading, button, alt text, screen reader label), any length limit, what each placeholder (`{link}`, `{date}`) becomes, and any related string that must match. Crowdin shows it to translators, and it is also the context for the AI Estonian translation. Update the description when a string's use changes. `npm test` fails on a string without one.
 - Page text (privacy policy, support, landing): one Markdown file per page and locale. The English file is `src/content/pages/en/<page>.md`; the Estonian file at `src/content/pages/et/<page>.md` comes from Crowdin's PR. `crowdin.yml` has this entry for them:
 
   ```yaml
@@ -116,19 +118,14 @@ Follow the foundations in [Shiaulis/DesignBook-eestiilm](https://github.com/Shia
 - The site must not suggest it is official or affiliated with the Estonian Environment Agency (Keskkonnaagentuur) or ilmateenistus.ee. Credit them as the data source.
 - Never mention the owner's Apple Developer account, membership or its status.
 
-## Ticket workflow
+## Local preview
 
-- Tickets are in Linear, team EES, project "Website 1.0", reached through the Orca CLI (`orca linear ... --workspace <id>`).
-- Same Orca workflow as the app repo: the coordinator works on `master` and starts one worker per ticket in its own Orca worktree, on the ticket's git branch name.
-- Local preview for visible changes: when a ticket changes what the site shows or how it looks, the worker starts a local preview in its worktree before reporting, with `npm run dev -- --host --background`. With `--background` the command returns while the server keeps running (without it, Astro only does this when it detects an agent). Astro prints a local URL and a Network URL for testing on a phone on the same Wi-Fi. It picks another port when 4321 is taken, so always use the printed URLs. The worker puts both URLs in its report, and the coordinator gives them to the owner. Wait for the owner's OK before telling them a visible change is ready to deploy; a push itself does not deploy.
-- When the worker has pushed or the change is dropped, the coordinator stops that preview with `npx astro dev stop` in the ticket's worktree, then releases the worker and removes the worktree.
+When a change affects what the site shows or how it looks, start a local preview before reporting, with `npm run dev -- --host --background`. With `--background` the command returns while the server keeps running. Astro prints a local URL and a Network URL for testing on a phone on the same Wi-Fi; it picks another port when 4321 is taken, so always use the printed URLs. Give both URLs to the owner and wait for their OK before telling them the change is ready to deploy. Afterwards stop the preview with `npx astro dev stop`.
 
 ## Git workflow
 
 - Push straight to `master`, no PRs (owner decision, 2 December 2026). `master` keeps linear history, no force push and no deletion. A push does not deploy, but run `npm run verify` first; CI repeats it.
-- One local branch per Linear ticket, named with the ticket's git branch name, in its Orca worktree. It exists only because a worktree needs one: never push it to `origin` and never open a PR for it.
-- The worker lands its own ticket: rebase on `origin/master` (`git pull --rebase`), run `npm run verify`, then `git push origin HEAD:master`. If the push is rejected, run `git pull --rebase` again, re-run the checks and push again. Never force-push `master`, and never merge `master` into a branch.
-- Put the ticket ID in the commit message body as `Refs EES-123` (not `Closes`: the coordinator moves the ticket to `Done`).
+- `git pull --rebase`, run `npm run verify`, then push. If the push is rejected, pull --rebase again, re-run the checks and push again. Never force-push `master`, and never merge `master` into a branch.
 - Coding agents commit, push and comment as the `telbin-bot` machine account.
 - Crowdin and Dependabot (monthly, grouped) still open PRs. `.github/CODEOWNERS` requests `@Shiaulis` on them; they are squash-merged.
 - Never create or push tags.
@@ -136,5 +133,5 @@ Follow the foundations in [Shiaulis/DesignBook-eestiilm](https://github.com/Shia
 ## Conventions
 
 - No new dependencies without the owner's approval.
-- Keep changes scoped to the ticket. No drive-by refactoring.
+- Keep changes scoped to the task. No drive-by refactoring.
 - Never commit secrets or personal data (SSH keys, hostnames from secrets, private emails, phone numbers).

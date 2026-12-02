@@ -1,4 +1,4 @@
-# Crowdin configuration for the website's English source text (EES-111). Crowdin syncs `master`
+# Crowdin configuration for the website's English source text. Crowdin syncs `master`
 # through its GitHub integration (configured in the Crowdin project, not in this repo), the same
 # way as the app repo, Shiaulis/Eesti-Ilm.
 #
