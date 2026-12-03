@@ -18,7 +18,7 @@ Kui kirjutad, on abi järgmiste andmete lisamisest:
 
 Kui eelistad GitHub-i, saad vigadest teatada või ideid jagada lehel [GitHub Issues](https://github.com/Shiaulis/Eesti-Ilm/issues).
 
-Kuni Eesti Ilm ei ole veel App Store-is saadaval, saad uusi versioone varakult proovida [TestFlight-i avaliku beetaversiooni](https://testflight.apple.com/join/xlLG9DS9) kaudu.
+Eesti Ilm on saadaval [App Store-is](https://apps.apple.com/app/id1534551991). Uute versioonide varakult proovimiseks liitu [TestFlight-i avaliku beetaversiooniga](https://testflight.apple.com/join/xlLG9DS9).
 
 ## Lingid
 
