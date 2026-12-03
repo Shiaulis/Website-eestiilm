@@ -38,7 +38,7 @@ The owner is an iOS developer, not primarily a web developer. On every web chang
 
 Planned for the first version:
 
-- Landing page: what the app does, official App Store badge, TestFlight beta link, and screenshots (planned).
+- Landing page: what the app does, official App Store badge (the app is released), TestFlight beta link, and screenshots (planned).
 - Privacy policy: the App Store Connect Privacy Policy URL.
 - Support: contact and FAQ, the App Store Connect Support URL.
 - 404 page, served by Apache for missing URLs: `/404.html` in English, `/et/404/index.html` for misses under `/et/`. It has `noindex` and no canonical or `hreflang` links, because it has no address of its own.

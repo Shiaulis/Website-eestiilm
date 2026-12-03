@@ -18,7 +18,7 @@ When you write, it helps to include:
 
 If you prefer GitHub, you can report bugs or share ideas on [GitHub Issues](https://github.com/Shiaulis/Eesti-Ilm/issues).
 
-While Eesti Ilm is not on the App Store yet, you can try new versions early through the [TestFlight public beta](https://testflight.apple.com/join/xlLG9DS9).
+Eesti Ilm is available on the [App Store](https://apps.apple.com/app/id1534551991). To try new versions early, join the [TestFlight public beta](https://testflight.apple.com/join/xlLG9DS9).
 
 ## Links
 
