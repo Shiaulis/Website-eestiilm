@@ -30,7 +30,7 @@ The owner is an iOS developer, not primarily a web developer. On every web chang
 - `src/site.ts`: untranslated constants (app name, site URL, GitHub link, data source link).
 - `src/styles/global.css`: palette, font and base styles shared by every page.
 - `src/components/StructuredData.astro`: the JSON-LD (WebSite, Organization, MobileApplication) that `BaseLayout` puts in every page's `<head>` except the 404.
-- `public/`: static files served as they are: icons, share image, `fonts/`, `robots.txt`, `llms.txt` and `.htaccess`. The sitemap (`sitemap-index.xml`) is generated at build by `@astrojs/sitemap` (see `astro.config.mjs`).
+- `public/`: static files served as they are: icons, share image, `fonts/`, `robots.txt`, `llms.txt` and `.htaccess`. The sitemap (`sitemap-index.xml`) is generated at build by `@astrojs/sitemap` (see `astro.config.mjs`), with a Git-based `<lastmod>` per URL from `sitemap-lastmod.mjs`.
 - `public/.htaccess`: Apache settings on Hostinger (www redirect, security headers, caching, the English 404 page).
 - `public/et/.htaccess`: only the Estonian 404 page for missing URLs under `/et/`; every other setting comes from the root file.
 

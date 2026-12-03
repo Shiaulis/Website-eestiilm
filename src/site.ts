@@ -17,6 +17,8 @@ export const DATA_SOURCE_NAME = 'ilmateenistus.ee';
 export const DESIGN_BOOK_PATH = '/design/';
 // The author's website, credited in the footer.
 export const AUTHOR_URL = 'https://telbin.dev';
+// The author's About page: the footer credit links here, so "who made this" has an answer.
+export const AUTHOR_ABOUT_URL = `${AUTHOR_URL}/about/`;
 export const AUTHOR_NAME = 'telbin.dev';
 // Sitemap and AI-readable summary, advertised in robots.txt, the home page's Link header and llms.txt.
 export const SITEMAP_PATH = '/sitemap-index.xml';

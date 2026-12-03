@@ -14,6 +14,7 @@
 
 ## More
 
+- [About the developer](https://telbin.dev/about/): Andrius Shiaulis, who builds and maintains Eesti Ilm.
 - [Source code and issues](https://github.com/Shiaulis/Eesti-Ilm)
 - [Design Book](https://eestiilm.app/design/): colours, type and icon of the app (English only).
 - [Sitemap](https://eestiilm.app/sitemap-index.xml)

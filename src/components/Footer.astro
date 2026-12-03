@@ -3,7 +3,7 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 import { getLocale, splitAtPlaceholder, useTranslations } from '../i18n';
 import {
 	AUTHOR_NAME,
-	AUTHOR_URL,
+	AUTHOR_ABOUT_URL,
 	DATA_SOURCE_NAME,
 	DATA_SOURCE_URL,
 	DESIGN_BOOK_PATH,
@@ -18,7 +18,7 @@ const year = new Date().getFullYear();
 // The data credit has a {link} placeholder for the link to the data source.
 const credit = t('footer_data_credit');
 const creditParts = splitAtPlaceholder(credit, 'link');
-// The author credit has a {link} placeholder for the link to the author's website.
+// The author credit has a {link} placeholder for the link to the author's About page.
 const madeBy = t('footer_made_by');
 const madeByParts = splitAtPlaceholder(madeBy, 'link');
 ---
@@ -51,7 +51,7 @@ const madeByParts = splitAtPlaceholder(madeBy, 'link');
 				madeByParts ? (
 					<>
 						{madeByParts[0]}
-						<a href={AUTHOR_URL}>{AUTHOR_NAME}</a>
+						<a href={AUTHOR_ABOUT_URL} rel="author">{AUTHOR_NAME}</a>
 						{madeByParts[1]}
 					</>
 				) : (
