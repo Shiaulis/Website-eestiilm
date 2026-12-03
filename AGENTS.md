@@ -29,7 +29,8 @@ The owner is an iOS developer, not primarily a web developer. On every web chang
 - `src/content/pages/<locale>/<page>.md`: page text (privacy policy, support, landing). `src/content.config.ts` defines the `pages` collection and its front matter.
 - `src/site.ts`: untranslated constants (app name, site URL, GitHub link, data source link).
 - `src/styles/global.css`: palette, font and base styles shared by every page.
-- `public/`: static files served as they are: icons, share image, `fonts/` and `.htaccess`.
+- `src/components/StructuredData.astro`: the JSON-LD (WebSite, Organization, MobileApplication) that `BaseLayout` puts in every page's `<head>` except the 404.
+- `public/`: static files served as they are: icons, share image, `fonts/`, `robots.txt`, `llms.txt` and `.htaccess`. The sitemap (`sitemap-index.xml`) is generated at build by `@astrojs/sitemap` (see `astro.config.mjs`).
 - `public/.htaccess`: Apache settings on Hostinger (www redirect, security headers, caching, the English 404 page).
 - `public/et/.htaccess`: only the Estonian 404 page for missing URLs under `/et/`; every other setting comes from the root file.
 
@@ -51,6 +52,7 @@ Do not rename or move these URLs: they are stored in App Store Connect and in th
 
 ## Requirements
 
+- New or changed pages must follow the AI visibility checklist in telbin-home docs/web-stack.md.
 - Light and dark mode follow the system setting.
 - Every page has a `lang` attribute and `hreflang` links to its English and Estonian versions.
 - Smart App Banner: the `apple-itunes-app` meta tag (app id 1534551991).

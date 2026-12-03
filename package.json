@@ -16,6 +16,7 @@
     "verify": "npm run check && npm test && npm run build"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
     "astro": "^7.4.13"
   },
   "devDependencies": {

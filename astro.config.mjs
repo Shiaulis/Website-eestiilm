@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
 
 // Page URLs stored in App Store Connect and in the app repo's fastlane/metadata/.
 // They must never change: the build fails if any of them is missing from dist/.
@@ -57,5 +58,13 @@ export default defineConfig({
 	markdown: {
 		syntaxHighlight: false,
 	},
-	integrations: [checkFixedUrls()],
+	integrations: [
+		// sitemap-index.xml for search and AI crawlers. Each URL lists its English and Estonian twin
+		// (hreflang). The 404 pages have no address of their own, so they stay out.
+		sitemap({
+			i18n: { defaultLocale: 'en', locales: { en: 'en', et: 'et' } },
+			filter: (page) => !/\/404\/?$/.test(page) && !page.endsWith('/404.html'),
+		}),
+		checkFixedUrls(),
+	],
 });

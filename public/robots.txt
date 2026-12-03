@@ -1,0 +1,7 @@
+# Everyone may crawl the whole site. Content-Signal (contentsignals.org) says what the content may be
+# used for: search and answering questions: yes; training AI models: no.
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+
+Sitemap: https://eestiilm.app/sitemap-index.xml

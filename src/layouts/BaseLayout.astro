@@ -2,6 +2,7 @@
 import { getAbsoluteLocaleUrl } from 'astro:i18n';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import StructuredData from '../components/StructuredData.astro';
 import { defaultLocale, getLocale, locales, pathWithoutLocale, useTranslations } from '../i18n';
 import { APP_STORE_ID, SITE_NAME } from '../site';
 import '../styles/global.css';
@@ -91,6 +92,7 @@ const ogLocales: Record<typeof locale, string> = { en: 'en_US', et: 'et_EE' };
 		<meta property="og:image:height" content="630" />
 		<meta property="og:image:alt" content={t('site_share_image_alt')} />
 		<meta name="twitter:card" content="summary_large_image" />
+		{!notFound && <StructuredData />}
 	</head>
 	<body>
 		<Header languageSwitchPath={notFound ? '/' : undefined} />

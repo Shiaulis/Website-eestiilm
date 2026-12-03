@@ -1,0 +1,19 @@
+# Eesti Ilm
+
+> Eesti Ilm is a free iOS weather app for Estonia, with forecasts from the Estonian Environment Agency's ilmateenistus.ee. It is an independent app and not affiliated with the agency. The website is in English and Estonian.
+
+## App
+
+- [Eesti Ilm on the App Store](https://apps.apple.com/app/id1534551991): download the app (iOS).
+- [Home page](https://eestiilm.app/): what the app does. Estonian version: https://eestiilm.app/et/
+
+## Help and policies
+
+- [Privacy policy](https://eestiilm.app/privacy/): the app and website collect no personal data. Estonian: https://eestiilm.app/et/privacy/
+- [Support](https://eestiilm.app/support/): contact the developer at support@eestiilm.app, or report bugs on GitHub. Estonian: https://eestiilm.app/et/support/
+
+## More
+
+- [Source code and issues](https://github.com/Shiaulis/Eesti-Ilm)
+- [Design Book](https://eestiilm.app/design/): colours, type and icon of the app (English only).
+- [Sitemap](https://eestiilm.app/sitemap-index.xml)
