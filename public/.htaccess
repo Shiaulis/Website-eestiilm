@@ -12,9 +12,9 @@ ErrorDocument 404 /404.html
 </IfModule>
 
 <IfModule mod_headers.c>
-  # HSTS: every .app domain is HTTPS-only through the browsers' preload list, so this changes
-  # nothing for browsers that ship it. Kept as a cautious 1-day value, as on telbin.dev.
-  Header always set Strict-Transport-Security "max-age=86400"
+  # HSTS: one year (TEL-34). Every .app domain is HTTPS-only through the browsers' preload list
+  # anyway. No includeSubDomains, no preload: both would cover every subdomain.
+  Header always set Strict-Transport-Security "max-age=31536000"
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
