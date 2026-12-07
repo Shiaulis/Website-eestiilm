@@ -27,7 +27,8 @@ ErrorDocument 404 /404.html
   # Tell crawlers and AI agents where the sitemap and the llms.txt summary are, on the home page
   # response (Link header, RFC 8288), so they find them without guessing.
   <If "%{REQUEST_URI} == '/'">
-    Header always set Link "</sitemap-index.xml>; rel=\"sitemap\"; type=\"application/xml\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+    # No \" inside the value: Hostinger passes the backslashes through to browsers.
+    Header always set Link "</sitemap-index.xml>; rel=sitemap, </llms.txt>; rel=describedby"
   </If>
 
   # HTML pages keep the same URL across deploys: make browsers check for a newer version on every
