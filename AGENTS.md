@@ -8,16 +8,12 @@ The website for Eesti Ilm, an iOS weather app for Estonia, at [eestiilm.app](htt
 
 This file describes the setup; update it in the same commit that changes the setup.
 
-## Communication
-
-The owner is an iOS developer, not primarily a web developer. On every web change (Astro, HTML, CSS, SEO, CI), include a very brief explanation of why the change is needed and what practical difference it makes.
-
 ## Stack
 
 - [Astro](https://astro.build), static output only (no server rendering). No client-side JavaScript unless a feature needs it.
 - Node.js 24 (`.node-version`, which CI and deploy read).
 - Commands: `npm run dev` (local server), `npm run check` (type check), `npm test` (unit tests with Node's built-in test runner), `npm run build` (writes `dist/`), `npm run verify` (check, test and build in one). CI runs `npm run verify` on every push to `master` and on every PR. A push does not deploy.
-- CI and deploy workflows follow the shared pattern in telbin-home `docs/web-stack.md`, the same in all three websites; the design book step is this site's only addition. Reuse it instead of inventing new ones.
+- CI and deploy workflows follow the shared pattern in telbin-home `docs/web-stack.md`, the same in both websites; the design book step is this site's only addition. Reuse it instead of inventing new ones.
 
 ## Layout
 
@@ -118,22 +114,25 @@ Follow the foundations in [Shiaulis/DesignBook-eestiilm](https://github.com/Shia
 ## Content rules
 
 - The site must not suggest it is official or affiliated with the Estonian Environment Agency (Keskkonnaagentuur) or ilmateenistus.ee. Credit them as the data source.
-- Never mention the owner's Apple Developer account, membership or its status.
 
 ## Local preview
 
-When a change affects what the site shows or how it looks, start a local preview before reporting, with `npm run dev -- --host --background`. With `--background` the command returns while the server keeps running. Astro prints a local URL and a Network URL for testing on a phone on the same Wi-Fi; it picks another port when 4321 is taken, so always use the printed URLs. Give both URLs to the owner and wait for their OK before telling them the change is ready to deploy. Afterwards stop the preview with `npx astro dev stop`.
+For a change that affects what the site shows or how it looks, preview the production build before reporting: `npm run build && npm run preview -- --host`. Only the build applies the CSP, so `npm run dev` hides CSP errors; check the browser console. Astro prints a local URL and a Network URL (for a phone on the same Wi-Fi) and picks another port when 4321 is taken, so use the printed URLs. Give both to the owner with the pages to check, and wait for their OK before saying the change is ready to deploy. Afterwards stop the preview process and make sure nothing still listens on its port. Changes that don't affect the rendered site (docs, CI config) need no preview.
 
 ## Git workflow
 
-- Push straight to `master`, no PRs (owner decision, 2 December 2026). `master` keeps linear history, no force push and no deletion. A push does not deploy, but run `npm run verify` first; CI repeats it.
-- `git pull --rebase`, run `npm run verify`, then push. If the push is rejected, pull --rebase again, re-run the checks and push again. Never force-push `master`, and never merge `master` into a branch.
-- Coding agents commit, push and comment as the `telbin-bot` machine account.
-- Crowdin and Dependabot (monthly, grouped) still open PRs. `.github/CODEOWNERS` requests `@Shiaulis` on them; they are squash-merged.
-- Never create or push tags.
+- Run `npm run verify` before every push (see Shared rules); CI repeats it. A push does not deploy.
+- `.github/CODEOWNERS` requests `@Shiaulis` on Crowdin and Dependabot (monthly, grouped) PRs.
 
-## Conventions
+## Shared rules
 
-- No new dependencies without the owner's approval.
+Copied from [telbin-home](https://github.com/Shiaulis/telbin-home) `AGENTS.md`, where they are kept. Change them there and in every repo's copy together.
+
+- **Linear history.** Push straight to `master`, no PRs: `git pull --rebase`, run `npm run verify`, then push. If the push is rejected, pull --rebase again, re-run the checks and push again. Never force-push `master`, and never merge `master` into a branch. PRs that still come in (Crowdin, Dependabot) are squash-merged.
+- **Agents work as `telbin-bot`.** Author each commit as `telbin-bot <361091189+telbin-bot@users.noreply.github.com>` (`git -c user.name=telbin-bot -c user.email=361091189+telbin-bot@users.noreply.github.com commit ...`), never by changing the git config. Push and comment on GitHub with the `telbin-bot` login where the session has it.
+- The owner is an iOS developer first. On every web change, say briefly why it is needed and what practical difference it makes.
+- No new third-party dependencies, CDNs, remote fonts or trackers without the owner's approval.
 - Keep changes scoped to the task. No drive-by refactoring.
-- Never commit secrets or personal data (SSH keys, hostnames from secrets, private emails, phone numbers).
+- Never commit secrets or personal data (SSH keys, hostnames from secrets, API keys, Apple ID, private emails, phone numbers).
+- Never mention the owner's Apple Developer account, membership or its status, in any file, commit, PR or comment.
+- Never create or push tags.
